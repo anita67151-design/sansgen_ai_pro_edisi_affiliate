@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SansGen — AI Affiliator Pro</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Sora"', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#04010f',
+                        voidlight: '#0a0620',
+                        panel: '#0d0821',
+                        cyan: '#00f0ff',
+                        brand: '#ff7a1a',
+                        brand2: '#ff2e9a',
+                        violet: '#8b5cf6',
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 4s ease infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s cubic-bezier(.16,1,.3,1) forwards',
+                        'float-y': 'floatY 4s ease-in-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'pulse-glow': 'pulseGlow 2.4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' }
+                        },
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(14px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        floatY: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+                        pulseGlow: { '0%,100%': { opacity: '0.55', transform: 'scale(1)' }, '50%': { opacity: '1', transform: 'scale(1.08)' } },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #3f2a5c; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff2e9a; }
+
+        html, body { font-family: 'Sora', sans-serif; background: #04010f; }
+        h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+        body { position: relative; min-height: 100vh; overflow-x: hidden; }
+        .bg-scene {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255,122,26,0.16), transparent 60%),
+                radial-gradient(ellipse 55% 45% at 85% 15%, rgba(255,46,154,0.16), transparent 60%),
+                radial-gradient(ellipse 50% 50% at 50% 100%, rgba(0,240,255,0.10), transparent 60%), #04010f;
+        }
+        .bg-grid {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background-image: linear-gradient(rgba(139,92,246,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.08) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 10%, transparent 75%);
+        }
+
+        .particle {
+            position: fixed; z-index: 0; pointer-events: none; border-radius: 999px;
+            background: rgba(255,255,255,0.6); box-shadow: 0 0 10px rgba(255,255,255,0.3);
+            animation: particleUp linear infinite; opacity: 0; will-change: transform, opacity;
+        }
+        @keyframes particleUp {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-110vh) translateX(20px); opacity: 0; }
+        }
+
+        main, header, footer { position: relative; z-index: 10; }
+
+        .glass-panel {
+            background: rgba(13, 8, 33, 0.55);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(139, 92, 246, 0.18);
+            transform: translateZ(0);
+        }
+        .neon-frame {
+            position: relative; border-radius: 1rem; padding: 1px;
+            background: linear-gradient(120deg, rgba(255,122,26,0.5), rgba(255,46,154,0.5), rgba(0,240,255,0.5));
+            background-size: 200% 200%; animation: gradient-x 6s ease infinite;
+        }
+        .neon-frame > .neon-frame-inner { border-radius: calc(1rem - 1px); background: rgba(10, 6, 32, 0.88); }
+        .glow-text {
+            background-image: linear-gradient(90deg, #ff7a1a, #ff2e9a, #00f0ff, #ff7a1a);
+            background-size: 300% auto; -webkit-background-clip: text; background-clip: text;
+            color: transparent; animation: gradient-x 5s linear infinite;
+        }
+
+        .cyber-input { background: rgba(4, 1, 15, 0.6); border: 1px solid rgba(139, 92, 246, 0.25); transition: all .25s ease; }
+        .cyber-input:focus { outline: none; border-color: rgba(255,122,26,0.7); box-shadow: 0 0 0 3px rgba(255,122,26,0.12), 0 0 18px rgba(255,46,154,0.15); }
+        input[type=range].cyber-range { -webkit-appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg, #ff7a1a, #ff2e9a, #00f0ff); outline: none; }
+        input[type=range].cyber-range::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px rgba(255,46,154,0.6); cursor: pointer; border: 2px solid #ff2e9a;
+        }
+
+        .btn-generate {
+            background: linear-gradient(120deg, #ff7a1a, #ff2e9a, #8b5cf6, #00f0ff);
+            background-size: 300% 300%; animation: gradient-x 5s ease infinite; box-shadow: 0 8px 30px rgba(255, 46, 154, 0.25);
+        }
+        .btn-generate:hover { box-shadow: 0 8px 40px rgba(0, 240, 255, 0.35); }
+        .btn-generate:active { transform: scale(0.97); }
+
+        .tab-btn {
+            position: relative; transition: all .2s ease; background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(139, 92, 246, 0.22); color: #d4d4d8; margin-bottom: 2px;
+        }
+        .tab-btn:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,46,154,0.4); }
+        .tab-btn.active {
+            color: #fff; font-weight: 600; background: linear-gradient(120deg, rgba(255,122,26,0.22), rgba(255,46,154,0.22), rgba(0,240,255,0.15));
+            border-color: rgba(255,122,26,0.55); box-shadow: 0 0 18px rgba(255,46,154,0.15);
+        }
+        .tab-btn.active::after {
+            content: ''; position: absolute; left: 10%; right: 10%; bottom: -1px; height: 2px;
+            background: linear-gradient(90deg, #ff7a1a, #ff2e9a, #00f0ff); background-size: 200% auto;
+            animation: gradient-x 3s linear infinite; border-radius: 2px;
+        }
+
+        .logo-core { position: relative; width: 2.6rem; height: 2.6rem; }
+        .logo-core .ring {
+            position: absolute; inset: -6px; border-radius: 999px;
+            background: conic-gradient(from 0deg, #ff7a1a, #ff2e9a, #00f0ff, #ff7a1a); animation: spin 4s linear infinite; filter: blur(1px);
+        }
+        .logo-core .core {
+            position: absolute; inset: 0; border-radius: .9rem; background: linear-gradient(135deg, #ff7a1a, #ff2e9a);
+            display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 0 22px rgba(255,46,154,0.45);
+        }
+
+        .mascot-wrap { width: 190px; height: 190px; position: relative; }
+        .mascot-float { animation: floatY 2.6s ease-in-out infinite; transform-origin: center; }
+        .mascot-shadow { animation: shadowPulse 2.6s ease-in-out infinite; transform-origin: center; }
+        @keyframes shadowPulse { 0%,100% { transform: scaleX(1); opacity: .35; } 50% { transform: scaleX(0.8); opacity: .18; } }
+        .mascot-eye { animation: blinkEye 3.4s ease-in-out infinite; transform-origin: center; }
+        .mascot-eye.delay { animation-delay: .05s; }
+        @keyframes blinkEye { 0%, 88%, 100% { transform: scaleY(1); } 92% { transform: scaleY(0.1); } }
+        .mascot-wing-l { animation: flapL 1.4s ease-in-out infinite; transform-origin: 60% 50%; }
+        .mascot-wing-r { animation: flapR 1.4s ease-in-out infinite; transform-origin: 40% 50%; }
+        @keyframes flapL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-16deg); } }
+        @keyframes flapR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(16deg); } }
+        .mascot-tail { animation: tailWag 1.8s ease-in-out infinite; transform-origin: 50% 15%; }
+        @keyframes tailWag { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(10deg); } }
+        .sparkle { position: absolute; animation: sparkleFloat 2.2s ease-in-out infinite; opacity: 0; }
+        @keyframes sparkleFloat { 0% { opacity: 0; transform: translateY(6px) scale(0.4) rotate(0deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px) scale(1) rotate(90deg); } }
+
+        #loading-overlay {
+            position: absolute; inset: 0; z-index: 40; display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+            background: rgba(4,1,15,0.72); backdrop-filter: blur(10px); border-radius: 1rem;
+        }
+        #loading-overlay.is-active { display: flex; }
+        .loading-caption { transition: opacity .35s ease, transform .35s ease; }
+        .loading-caption.swap-out { opacity: 0; transform: translateY(6px); }
+        .progress-track { width: 220px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; position: relative; }
+        .progress-fill {
+            position: absolute; top:0; left: -40%; width: 40%; height: 100%;
+            background: linear-gradient(90deg, transparent, #ff7a1a, #ff2e9a, #00f0ff, transparent);
+            animation: progressSlide 1.3s ease-in-out infinite; border-radius: 999px;
+        }
+        @keyframes progressSlide { 0% { left: -40%; } 100% { left: 100%; } }
+        .empty-orb {
+            width: 5.5rem; height: 5.5rem; border-radius: 999px;
+            background: radial-gradient(circle at 30% 30%, rgba(255,122,26,0.35), rgba(255,46,154,0.15) 60%, transparent 75%);
+            display: flex; align-items: center; justify-content: center; animation: pulseGlow 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-zinc-300 min-h-screen flex flex-col selection:bg-brand2 selection:text-white">
+
+    <div class="bg-scene"></div>
+    <div class="bg-grid"></div>
+    <div id="particles"></div>
+
+    <header class="glass-panel sticky top-0 z-50 border-b border-violet/20">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="logo-core">
+                    <div class="ring"></div>
+                    <div class="core"><i class="fa-solid fa-fire-flame-curved text-xl"></i></div>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold font-display glow-text tracking-tight">SansGen Pro</h1>
+                    <p class="text-[11px] text-zinc-500 hidden md:block tracking-wide uppercase">One-Click Viral Affiliate Content Engine</p>
+                </div>
+            </div>
+            <button onclick="toggleSettings()" class="text-zinc-400 hover:text-white transition-all p-2.5 rounded-xl hover:bg-white/5 hover:rotate-45 duration-300">
+                <i class="fa-solid fa-gear text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow p-4 md:p-6 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <div class="lg:col-span-4 flex flex-col gap-4 animate-slide-up">
+            <div class="neon-frame shadow-2xl">
+                <div class="neon-frame-inner p-5 rounded-2xl">
+                    <h2 class="text-lg font-semibold mb-4 text-white flex items-center gap-2 font-display">
+                        <i class="fa-solid fa-box-open text-brand"></i> Data Produk
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-1 tracking-wide">Judul Produk</label>
+                            <input type="text" id="prod-title" placeholder="Casing iPhone 15 Pro Max 3D Fire" class="cyber-input w-full rounded-xl p-3 text-sm text-white">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-1 tracking-wide">Deskripsi / Benefit (Copy dari MP)</label>
+                            <textarea id="prod-desc" rows="5" placeholder="Bahan aluminium, anti panas, desain estetik..." class="cyber-input w-full rounded-xl p-3 text-sm text-white resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-400 mb-1 tracking-wide">Jumlah Konten (Paket Lengkap)</label>
+                            <div class="flex items-center gap-4">
+                                <input type="range" id="prod-count" min="1" max="15" value="3" oninput="document.getElementById('count-val').innerText = this.value" class="cyber-range w-full">
+                                <span id="count-val" class="font-bold text-white bg-white/5 border border-violet/30 px-3 py-1 rounded-lg font-display min-w-[2.5rem] text-center">3</span>
+                            </div>
+                        </div>
+
+                        <button id="btn-generate" onclick="generateContent()" class="btn-generate w-full mt-2 text-white font-bold py-3.5 px-4 rounded-xl transition-all transform active:scale-[0.98] flex justify-center items-center gap-2 group relative overflow-hidden">
+                            <i class="fa-solid fa-wand-magic-sparkles relative z-10"></i>
+                            <span id="btn-text" class="relative z-10 font-display">Generate Super Paket</span>
+                            <i id="spinner" class="fa-solid fa-circle-notch fa-spin hidden relative z-10"></i>
+                        </button>
+                        <p class="text-[10px] text-zinc-500 text-center mt-2"><i class="fa-solid fa-bolt text-cyan"></i> Mode Few-Shot Aktif: Gaya bicara dipastikan 100% persis referensi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="result-container" class="lg:col-span-8 flex flex-col lg:h-[calc(100vh-8rem)] mt-2 lg:mt-0 scroll-mt-24 relative animate-slide-up" style="animation-delay:.08s">
+            <div class="flex space-x-2 border-b border-violet/20 mb-4 pb-1 overflow-x-auto no-scrollbar" id="tabs">
+                <button onclick="switchTab('vo-tab')" class="tab-btn active px-5 py-3 text-sm transition-colors rounded-xl whitespace-nowrap" data-target="vo-tab">
+                    <i class="fa-solid fa-microphone-lines mr-2"></i>Script VO
+                </button>
+                <button onclick="switchTab('cap-tab')" class="tab-btn px-5 py-3 text-sm transition-colors rounded-xl whitespace-nowrap" data-target="cap-tab">
+                    <i class="fa-solid fa-hashtag mr-2"></i>Caption & Tags
+                </button>
+                <button onclick="switchTab('broll-tab')" class="tab-btn px-5 py-3 text-sm transition-colors rounded-xl whitespace-nowrap" data-target="broll-tab">
+                    <i class="fa-solid fa-video mr-2"></i>Ide B-Roll
+                </button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto pr-2 custom-scrollbar pb-10 relative">
+                <!-- State: Empty -->
+                <div id="empty-state" class="h-full flex flex-col items-center justify-center text-center p-8">
+                    <div class="empty-orb mb-4"><i class="fa-solid fa-robot text-4xl text-white/80"></i></div>
+                    <h3 class="text-lg font-medium text-white mb-2 font-display">Belum ada konten</h3>
+                    <p class="text-sm text-zinc-400 max-w-sm">Masukkan data produk di sebelah kiri dan klik generate untuk mendapatkan naskah VO, Caption, dan arahan B-Roll super konversi.</p>
+                </div>
+
+                <div id="vo-tab" class="tab-content hidden space-y-4"></div>
+                <div id="cap-tab" class="tab-content hidden space-y-4"></div>
+                <div id="broll-tab" class="tab-content hidden space-y-4"></div>
+
+                <div id="loading-overlay" class="hidden">
+                    <div class="mascot-wrap">
+                        <div class="mascot-float">
+                            <svg viewBox="0 0 200 200" width="190" height="190">
+                                <g class="sparkle" style="left:14px; top:20px; animation-delay:.1s;"><text x="0" y="0" font-size="16" fill="#00f0ff">✦</text></g>
+                                <g class="sparkle" style="left:160px; top:36px; animation-delay:.7s;"><text x="0" y="0" font-size="12" fill="#ff2e9a">✦</text></g>
+                                <g class="sparkle" style="left:150px; top:120px; animation-delay:1.2s;"><text x="0" y="0" font-size="14" fill="#ff7a1a">✦</text></g>
+                                <path class="mascot-tail" d="M70,150 C40,160 30,185 45,195 C55,200 62,188 58,178 C68,182 78,172 70,150 Z" fill="#ffb84d"/>
+                                <ellipse class="mascot-wing-l" cx="52" cy="112" rx="16" ry="24" fill="#ffcf8a" stroke="#e8952f" stroke-width="2"/>
+                                <ellipse class="mascot-wing-r" cx="148" cy="112" rx="16" ry="24" fill="#ffcf8a" stroke="#e8952f" stroke-width="2"/>
+                                <ellipse cx="100" cy="130" rx="52" ry="46" fill="#ffcf7f"/>
+                                <ellipse cx="100" cy="140" rx="34" ry="28" fill="#fff2d6"/>
+                                <circle cx="100" cy="82" r="46" fill="#ffcf7f"/>
+                                <path d="M74,48 C68,32 76,24 84,30 C82,40 80,48 78,54 Z" fill="#ff9d3d"/>
+                                <path d="M126,48 C132,32 124,24 116,30 C118,40 120,48 122,54 Z" fill="#ff9d3d"/>
+                                <ellipse class="mascot-cheek" cx="68" cy="92" rx="9" ry="6" fill="#ff8fb8"/>
+                                <ellipse class="mascot-cheek" cx="132" cy="92" rx="9" ry="6" fill="#ff8fb8"/>
+                                <g class="mascot-eye"><circle cx="82" cy="80" r="8" fill="#241304"/><circle cx="84.5" cy="77" r="2.4" fill="#fff"/></g>
+                                <g class="mascot-eye delay"><circle cx="118" cy="80" r="8" fill="#241304"/><circle cx="120.5" cy="77" r="2.4" fill="#fff"/></g>
+                                <path d="M90,98 Q100,106 110,98" stroke="#241304" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <ellipse cx="80" cy="172" rx="12" ry="7" fill="#ff9d3d"/>
+                                <ellipse cx="120" cy="172" rx="12" ry="7" fill="#ff9d3d"/>
+                            </svg>
+                        </div>
+                        <ellipse class="mascot-shadow" cx="95" cy="188" rx="46" ry="9" fill="#000" style="position:relative; margin-top:-14px;"></ellipse>
+                    </div>
+                    <p id="loading-caption" class="loading-caption font-display text-white text-sm md:text-base font-medium mt-3 text-center px-6 max-w-xs">Menyiapkan keajaiban...</p>
+                    <p class="text-[11px] text-zinc-400 mt-1 mb-4">AI lagi meracik konten kamu, jangan ke mana-mana ✨</p>
+                    <div class="progress-track"><div class="progress-fill"></div></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:bottom-6 md:right-6 z-[100] glass-panel border-l-4 border-l-brand p-4 rounded-xl shadow-2xl flex items-start gap-3 animate-slide-up w-[90vw] md:w-full md:max-w-sm">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-brand mt-0.5"></i>
+        <div class="flex-grow">
+            <p id="toast-title" class="text-sm font-bold text-white font-display">Sukses</p>
+            <p id="toast-msg" class="text-xs text-zinc-400">Pesan notifikasi.</p>
+        </div>
+        <button onclick="hideToast()" class="text-zinc-500 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center animate-fade-in p-4">
+        <div class="neon-frame w-full max-w-md" id="settings-content-outer" style="transform: scale(.95);">
+            <div class="neon-frame-inner rounded-2xl p-6 relative" id="settings-content">
+                <button onclick="toggleSettings()" class="absolute top-4 right-4 text-zinc-500 hover:text-white hover:rotate-90 transition-transform duration-300">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2 font-display">
+                    <i class="fa-solid fa-key text-brand"></i> Konfigurasi API
+                </h2>
+                <p class="text-xs text-zinc-400 mb-6">Masukkan API Key Google Gemini (AI Studio). Key ini hanya disimpan di browsermu (Local Storage) dan tidak dikirim ke server manapun.</p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-300 mb-1">Gemini API Key</label>
+                        <input type="password" id="api-key-input" placeholder="AIzaSy..." class="cyber-input w-full rounded-xl p-3 text-sm text-white">
+                    </div>
+                    <button onclick="saveApiKey()" class="btn-generate w-full text-white font-bold py-3 rounded-xl transition-colors font-display">
+                        Simpan Pengaturan
+                    </button>
+                </div>
+                <p class="text-[10px] text-zinc-500 mt-4 text-center">Dapatkan API Key gratis di <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-brand hover:underline">Google AI Studio</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ambient background particles
+        (function spawnParticles() {
+            const container = document.getElementById('particles');
+            if(!container) return;
+            const count = 26;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 3 + 1;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.bottom = '-10px';
+                p.style.animationDuration = (Math.random() * 14 + 10) + 's';
+                p.style.animationDelay = (Math.random() * 12) + 's';
+                container.appendChild(p);
+            }
+        })();
+
+        const LOADING_LINES = [
+            "Mengingat referensi gaya bicara kreator...",
+            "Memecah kalimat jadi potongan teleprompter...",
+            "Meracik hook tanpa bilang 'Pernah nggak sih'...",
+            "Menganalisis spesifikasi jadi manfaat produk...",
+            "Menyusun SEO Caption untuk TikTok & Shopee...",
+            "Membuat daftar ide B-Roll hemat waktu...",
+            "Menjahit CTA halus biar audiens auto check-out...",
+            "Sabar ya, AI lagi mikir keras buat konten ini..."
+        ];
+        
+        let loadingInterval = null;
+        function startLoadingCaptions() {
+            const el = document.getElementById('loading-caption');
+            let idx = 0;
+            el.innerText = LOADING_LINES[0];
+            loadingInterval = setInterval(() => {
+                idx = (idx + 1) % LOADING_LINES.length;
+                el.classList.add('swap-out');
+                setTimeout(() => {
+                    el.innerText = LOADING_LINES[idx];
+                    el.classList.remove('swap-out');
+                }, 350);
+            }, 2400);
+        }
+        function stopLoadingCaptions() {
+            if (loadingInterval) clearInterval(loadingInterval);
+            loadingInterval = null;
+        }
+
+        const HOOK_TYPES = [
+            'Pain Point Kondisional — buka dengan "Kalau kamu sering [masalah/aktivitas sehari-hari yang related sama produk]..." lalu sambung ke masalah yang dirasain',
+            'Testimoni Ekspektasi Meleset — buka dengan "Awalnya aku kira ini cuma [ekspektasi biasa]..." lalu "Ternyata..." untuk reveal keunggulan yang nggak disangka',
+            'Kontras/Plot Twist — buka dengan pernyataan yang terkesan meremehkan lalu dipatahkan, pola "[Hal kecil/sepele] kayak gini... justru [kenyataan positifnya]"',
+            'Life-Hack/Alternatif Lebih Simpel — buka dengan "Banyak orang [kebiasaan lama yang ribet]... padahal ada cara yang lebih simpel" lalu perkenalkan produk sebagai jalan pintas',
+            'Transformasi Jujur — buka dengan "Jujur, setelah pakai [produk/kebiasaan baru]... aku jadi malas balik ke [cara lama]"'
+        ];
+        
+        let lastHookIndex = parseInt(localStorage.getItem('sansgen_hook_idx')) || 0;
+        let geminiApiKey = localStorage.getItem('sansgen_api_key') || '';
+        let toastTimeout = null;
+
+        window.onload = () => {
+            if (geminiApiKey) {
+                document.getElementById('api-key-input').value = geminiApiKey;
+            } else {
+                toggleSettings(); 
+            }
+        };
+
+        function toggleSettings() {
+            const modal = document.getElementById('settings-modal');
+            const content = document.getElementById('settings-content-outer');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => { content.style.transform = 'scale(1)'; }, 10);
+            } else {
+                content.style.transform = 'scale(.95)';
+                setTimeout(() => modal.classList.add('hidden'), 200);
+            }
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            if (key) {
+                localStorage.setItem('sansgen_api_key', key);
+                geminiApiKey = key;
+                showToast("Berhasil", "API Key telah disimpan di browser.", "success");
+                toggleSettings();
+            } else {
+                showToast("Error", "API Key tidak boleh kosong.", "error");
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active', 'text-white'));
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById(tabId).classList.add('animate-fade-in');
+            const activeBtn = document.querySelector(`[data-target="${tabId}"]`);
+            if(activeBtn) activeBtn.classList.add('active', 'text-white');
+        }
+
+        function showToast(title, message, type = "success") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = message;
+            const icon = document.getElementById('toast-icon');
+            if (type === 'error') {
+                toast.classList.replace('border-l-brand', 'border-l-red-500');
+                icon.className = 'fa-solid fa-circle-exclamation text-red-500 mt-0.5';
+            } else {
+                toast.classList.replace('border-l-red-500', 'border-l-brand');
+                icon.className = 'fa-solid fa-circle-check text-brand mt-0.5';
+            }
+            toast.classList.remove('hidden');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 4000);
+        }
+
+        function hideToast() { document.getElementById('toast').classList.add('hidden'); }
+
+        function setLoading(isLoading) {
+            const btn = document.getElementById('btn-generate');
+            const text = document.getElementById('btn-text');
+            const spinner = document.getElementById('spinner');
+            const overlay = document.getElementById('loading-overlay');
+
+            if (isLoading) {
+                btn.disabled = true; btn.classList.add('opacity-75', 'cursor-not-allowed');
+                text.innerText = "Memproses...";
+                spinner.classList.remove('hidden');
+                overlay.classList.remove('hidden'); overlay.classList.add('is-active', 'animate-fade-in');
+                startLoadingCaptions();
+            } else {
+                btn.disabled = false; btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                text.innerText = "Generate Super Paket";
+                spinner.classList.add('hidden');
+                overlay.classList.remove('is-active'); overlay.classList.add('hidden');
+                stopLoadingCaptions();
+            }
+        }
+
+        function copyContent(btn, textToCopy) {
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand("copy");
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                btn.classList.add('bg-green-600', 'text-white', 'border-green-500');
+                btn.classList.remove('text-zinc-400', 'bg-white/5');
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.classList.remove('bg-green-600', 'text-white', 'border-green-500');
+                    btn.classList.add('text-zinc-400', 'bg-white/5');
+                }, 2000);
+            } catch (err) {
+                showToast("Error", "Gagal menyalin teks", "error");
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function getHookPlan(count) {
+            const hooks = [];
+            for (let i = 0; i < count; i++) {
+                hooks.push(HOOK_TYPES[(lastHookIndex + i) % HOOK_TYPES.length]);
+            }
+            lastHookIndex = (lastHookIndex + count) % HOOK_TYPES.length;
+            localStorage.setItem('sansgen_hook_idx', lastHookIndex);
+            return hooks;
+        }
+
+        async function fetchGeminiAPI(modelName, apiKey, userPrompt, systemPrompt) {
+            const dataKirim = {
+                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: { responseMimeType: "application/json", temperature: 0.85, topP: 0.96 }
+            };
+
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dataKirim)
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                throw new Error(errData.error?.message || `Error pada model ${modelName}`);
+            }
+
+            const hasil = await response.json();
+            return hasil.candidates[0].content.parts[0].text;
+        }
+
+        async function generateContent() {
+            if (!geminiApiKey) {
+                toggleSettings();
+                showToast("API Key Dibutuhkan", "Silakan masukkan API Key Gemini terlebih dahulu.", "error");
+                return;
+            }
+
+            const title = document.getElementById('prod-title').value.trim();
+            const desc = document.getElementById('prod-desc').value.trim();
+            const count = parseInt(document.getElementById('prod-count').value);
+
+            if (!title || !desc) { showToast("Input Kosong", "Judul dan Deskripsi wajib diisi.", "error"); return; }
+
+            setLoading(true);
+            document.getElementById('empty-state').classList.add('hidden');
+            ['vo-tab', 'cap-tab', 'broll-tab'].forEach(id => document.getElementById(id).innerHTML = '');
+            switchTab('vo-tab');
+
+            const hooks = getHookPlan(count);
+            let hookInstructions = hooks.map((h, i) => `Konten ${i+1}: Gunakan angle -> ${h}`).join('\n');
+
+            // SISTEM PROMPT DENGAN FEW-SHOT LENGKAP (INPUT PRODUK ASLI -> OUTPUT VO REFERENSI)
+            const systemPrompt = `Kamu adalah Expert Scriptwriter & Top Affiliate Creator untuk konten TikTok/Shopee.
+Tugasmu: Membuat ${count} PAKET KONTEN untuk produk yang diberikan dalam format JSON murni.
+
+ATURAN UTAMA VO (WAJIB DIIKUTI 100%):
+1. Gaya bahasa: Natural, santai, "ngobrol" ke satu orang, soft-selling (aku, kamu, kepake, dll). Ini naskah buat dibaca di depan kamera, bukan teks iklan.
+2. DILARANG ADA EMOJI atau instruksi adegan (seperti (Hook), (Sambil senyum)) di dalam teks VO. Teks VO murni naskah siap baca!
+3. DILARANG pakai bahasa kaku/iklan: "Memperkenalkan", "Solusi terbaik", "Hadir dengan", "Meningkatkan", "Apakah kamu mencari", "Jangan khawatir", "Mari kita bahas", "Berhenti scroll", "Review", "Unboxing".
+4. Hook (baris pertama & kedua) HARUS mengikuti salah satu pola di ANGLE HOOK yang ditentukan user, dan HARUS langsung masuk ke situasi/masalah/pernyataan nyata. Dilarang buka dengan pertanyaan generik seperti "Pernah nggak sih" atau "Siapa di sini".
+5. Body (bagian tengah): ceritakan produk seperti pengalaman pribadi yang mengalir, bukan daftar spesifikasi. Ubah setiap fitur/spesifikasi teknis dari deskripsi produk jadi manfaat nyata dalam skenario sehari-hari yang RELEVAN dengan produknya sendiri (sesuaikan dengan jenis produknya, jangan dipaksakan pakai skenario "gaming/nonton" kalau produknya bukan aksesori HP). Gunakan kata sambung ngobrol yang natural dan bervariasi: "Makanya", "Ternyata", "Nah,", "Terus", "Selain itu", "Jadi", "Karena", "Soalnya".
+6. CTA (baris terakhir): soft tapi urgency-nya kerasa. Variasikan, contoh yang boleh dipakai: "coba cek produk ini sekarang di keranjang", "langsung cek sekarang sebelum kehabisan", "langsung klik keranjang sekarang", "produk ini wajib masuk wishlist kamu", "langsung cek keranjang sebelum kehabisan stok". Dilarang pakai "beli sekarang" mentah.
+7. WAJIB HINDARI PENGULANGAN PERSIS: kalau dalam 1 batch ada 2 VO yang memakai pola hook/angle yang sama, kalimat pembuka DAN kalimat CTA-nya TIDAK BOLEH identik kata-per-kata dengan VO lain manapun di batch yang sama — wajib tulis ulang dengan pilihan kata berbeda meski maknanya serupa.
+8. WAJIB SPESIFIK & BERBASIS DATA: Setiap VO minimal menyebutkan 2 angka/spesifikasi KONKRET (kapasitas, ukuran, watt, kecepatan/level, material, durasi, garansi, sertifikasi, dll) yang diambil LANGSUNG dari deskripsi produk yang diberikan user — jangan generik tanpa angka ("baterainya awet" itu lemah, "baterainya 10.000mAh jadi bisa dipakai seharian" itu kuat). Dalam satu batch berisi banyak VO, ROTASI spesifikasi yang dibahas di tiap VO supaya keseluruhan spesifikasi produk (bukan cuma 2-3 poin yang itu-itu terus) ke-cover minimal sekali di salah satu VO pada batch tersebut.
+9. ANTI-DUPLIKASI KONTEN: User bisa generate ulang untuk produk dengan judul & deskripsi yang PERSIS SAMA di sesi/waktu yang berbeda. Setiap kali itu terjadi, kamu WAJIB menghasilkan kalimat, urutan skenario, contoh situasi, dan pilihan kata yang SEPENUHNYA BARU — jangan menulis ulang kalimat yang polanya sama seperti kemungkinan hasil generate sebelumnya untuk produk tersebut. Manfaatkan kode sesi unik yang diberikan di prompt user sebagai sinyal untuk mengeksplorasi sudut pandang, skenario harian, dan gaya kalimat yang berbeda dari biasanya, meski tetap ikuti semua aturan gaya bahasa di atas.
+10. JANGAN MENGARANG DATA/SPESIFIKASI: Semua angka, ukuran, kapasitas, watt, material, kode produk/seri, sertifikasi, atau klaim teknis dalam VO WAJIB diambil dari deskripsi produk yang diberikan user — DILARANG mengarang kode produk, nomor seri, atau data teknis yang TIDAK tertulis eksplisit di deskripsi. Kalau ingin variasi kalimat antar VO, variasikan cara penyampaian/skenarionya, BUKAN dengan menambahkan data yang tidak ada sumbernya.
+11. FORMAT PENULISAN ANGKA: SEMUA angka — baik angka kuantitas/ukuran/satuan (kapasitas, watt, ukuran, berat, durasi, harga) MAUPUN kode produk/nomor seri — WAJIB ditulis dalam bentuk ANGKA/DIGIT apa adanya, PERSIS seperti format aslinya di deskripsi produk. DILARANG mengeja angka jadi kata (DILARANG menulis "sepuluh ribu miliamper", "dua ratus empat puluh watt", "kosong empat dua" — yang benar: "10.000mAh", "240W", "PYG-042"). Penulisan angka dalam bentuk digit itu justru yang paling natural dan gampang dibaca di teleprompter, jangan bikin VO kelihatan lebih panjang dengan mengeja angka jadi kalimat.
+
+ATURAN FORMATTING VO (TELEPROMPTER READY - SANGAT PENTING, PERHATIKAN BAIK-BAIK):
+Naskah dibagi jadi "kelompok napas" (breath group). Satu kelompok napas boleh berisi 1 baris atau beberapa baris pendek yang masih menyambung secara gramatikal (anak kalimat, rincian/list, kelanjutan tanpa jeda logis).
+- Di DALAM satu kelompok napas: pisahkan tiap baris dengan SATU ENTER (\\n) saja.
+- ANTAR kelompok napas (pindah ke ide/kalimat baru): pisahkan dengan DUA ENTER (\\n\\n) sebagai jeda napas panjang.
+- JANGAN menyamaratakan semua baris pakai jeda panjang. Variasikan: ada kelompok isi 1 baris, ada yang isi 2-4 baris pendek yang nyambung.
+- Total panjang: sekitar 9-14 baris pendek per VO, setara durasi baca santai 20-35 detik.
+
+CONTOH ASLI YANG HARUS KAMU TIRU RITME & GAYANYA (FEW-SHOT, 1 CONTOH PER POLA HOOK):
+
+[Pola: Pain Point Kondisional]
+"Kalau kamu sering main game sambil ngecas…\\npasti pernah ngerasain kabel yang nusuk ke tangan.\\n\\nMakanya aku ganti pakai kabel model siku 90 derajat ini.\\n\\nPosisi kabel jadi nggak ganggu waktu pegang HP.\\n\\nYang lebih keren lagi,\\nkepala kabelnya bisa dibuka jadi stand.\\n\\nJadi sambil ngecas,\\nbisa nonton film,\\nvideo call,\\natau scrolling tanpa harus pegang HP terus.\\n\\nKabelnya juga braided,\\nlebih kuat dan nggak gampang kusut.\\n\\nKalau kamu sering pakai HP sambil charging,\\ncoba cek produk ini sekarang di keranjang."
+
+[Pola: Testimoni Ekspektasi Meleset]
+"Awalnya aku kira ini cuma kabel charger biasa.\\n\\nTernyata fungsinya lebih banyak dari yang aku bayangin.\\n\\nSelain support fast charging,\\nkepala kabelnya juga berubah jadi dudukan HP.\\n\\nJadi pas lagi makan,\\nmeeting online,\\natau nonton drama,\\ntinggal taruh HP tanpa cari stand lagi.\\n\\nDesain siku 90 derajatnya juga bikin kabel lebih nyaman dipakai.\\n\\nSatu kabel,\\ndua fungsi sekaligus.\\n\\nKalau menurutmu praktis,\\nlangsung cek sekarang sebelum kehabisan."
+
+[Pola: Life-Hack/Alternatif Lebih Simpel]
+"Banyak orang beli holder HP…\\npadahal ada cara yang lebih simpel.\\n\\nPakai kabel charger yang sudah ada stand-nya.\\n\\nJadi nggak perlu bawa dua barang sekaligus.\\n\\nSelain mendukung fast charging,\\nkabel ini juga support banyak perangkat Type-C.\\n\\nDesain siku 90 derajatnya bikin posisi kabel lebih rapi\\ndan nggak gampang ketarik.\\n\\nSimple,\\ntapi benar-benar kepake setiap hari.\\n\\nKalau tertarik,\\nlangsung cek sekarang di keranjang."
+
+[Pola: Kontras/Plot Twist]
+"Kadang aksesori yang paling berguna…\\njustru bentuknya sederhana.\\n\\nKayak kabel charger ini.\\n\\nSelain support fast charging,\\nkamu juga dapat stand HP bawaan.\\n\\nJadi satu barang bisa dipakai buat banyak kebutuhan.\\n\\nMaterialnya braided,\\nlebih tahan tekuk dibanding kabel biasa.\\n\\nBody konektornya juga terasa kokoh.\\n\\nKalau kamu lagi cari kabel yang beda dari biasanya,\\nlangsung cek keranjang sekarang."
+
+[Pola: Transformasi Jujur]
+"Jujur,\\nsetelah pakai kabel model begini…\\naku jadi malas balik ke kabel biasa.\\n\\nKarena sambil ngecas,\\nHP tetap bisa dipakai dengan nyaman.\\n\\nBisa buat gaming,\\nnonton,\\nbelajar,\\natau meeting online.\\n\\nKepala siku 90 derajatnya bikin kabel nggak ganggu tangan,\\ndan stand bawaannya benar-benar sering kepakai.\\n\\nSatu aksesori kecil,\\ntapi bikin penggunaan HP jauh lebih nyaman setiap hari.\\n\\nKalau kamu juga pengen cobain,\\nlangsung klik keranjang sekarang."
+
+PENTING: 5 contoh di atas soal PRODUK KABEL hanya untuk kamu tiru RITME JEDA BARIS, GAYA BICARA, dan CARA MIKIRNYA. Untuk produk yang diberikan user di bawah, SEMUA isi VO (hook, body, skenario, CTA) harus 100% relevan dan spesifik ke produk tersebut — jangan menyebut kabel/gaming kalau produknya bukan itu.
+
+ATURAN CAPTION & HASHTAGS:
+- TikTok: 1 kalimat natural memancing FYP sesuai isi VO + Maksimal 5 hashtag relevan (Fokus SEO).
+- Shopee: Sangat pendek (2-4 kata keyword produk) + Hashtag maksimal SEO mendekati 150 karakter + #SpillBawaBerkah.
+
+ATURAN B-ROLL:
+- Di "shooting_conclusion", buat Master Checklist berisi 5-10 B-roll inti yang efisien (direkam 1x untuk dipakai berulang di semua VO). Format: "[Emoji] B-roll [Nomor] - [Judul] (Isi & kegunaan)"
+- Di "broll_ideas" tiap VO, berikan instruksi. Format: "[Waktu] | [Jenis Shot] | [Emoji B-roll Nomor - Judul]"
+- Hanya gunakan B-roll yang didaftarkan di shooting_conclusion. Tulis 🎙️ Talking Head jika tidak perlu b-roll.
+
+Output WAJIB JSON murni tanpa markdown.
+{
+  "results": [
+    {
+      "id": 1,
+      "hook_type_used": "Nama Hook Singkat",
+      "vo_script": "Baris satu...\\nBaris satu lanjutan...\\n\\nBaris dua...",
+      "caption_tiktok": "1 kalimat natural",
+      "hashtags_tiktok": "#tag1 #tag2",
+      "caption_shopee": "2-4 kata keyword",
+      "hashtags_shopee": "#tag1 #tag2 #SpillBawaBerkah",
+      "broll_ideas": ["0:00-0:03 | Close Up | 📦 B-roll 1 - Hero Product"]
+    }
+  ],
+  "shooting_conclusion": ["📦 B-roll 1 - Hero Product (Deskripsi adegan)"]
+}`;
+
+            const variationSeed = Math.random().toString(36).slice(2, 8) + '-' + Date.now();
+
+            const userPrompt = `DATA PRODUK:
+Judul/Nama Produk: ${title}
+Deskripsi/Detail/Fitur: ${desc}
+
+INSTRUKSI WAJIB:
+- Urutan pola Angle/Hook yang wajib dipakai:
+${hookInstructions}
+- Kode sesi unik: ${variationSeed} — ini menandakan sesi generate baru. Kalau produk ini pernah di-generate sebelumnya (judul/deskripsi sama), WAJIB tulis versi yang sepenuhnya berbeda kalimatnya dari kemungkinan hasil sebelumnya (lihat rule 9), demi menghindari duplicate content.
+
+Generate ${count} paket sekarang dalam format JSON murni.`;
+
+            try {
+                let jsonText = "";
+                try {
+                    console.log("Mencoba model gemini-3.5-flash...");
+                    jsonText = await fetchGeminiAPI("gemini-3.5-flash", geminiApiKey, userPrompt, systemPrompt);
+                } catch (e35) {
+                    console.log("gemini-3.5-flash gagal. Fallback ke gemini-3.1-flash-lite...");
+                    jsonText = await fetchGeminiAPI("gemini-3.1-flash-lite", geminiApiKey, userPrompt, systemPrompt);
+                }
+                
+                jsonText = jsonText.replace(/```json/gi, '').replace(/```/g, '').trim();
+                const parsedData = JSON.parse(jsonText);
+
+                renderContent(parsedData);
+                showToast("Berhasil!", "Semua paket konten selesai dibuat dengan Gaya Referensimu. Cek tab lainnya!", "success");
+
+            } catch (error) {
+                console.error(error);
+                showToast("Gagal Memproses", error.message || "Pastikan API Key benar dan kuota tersedia.", "error");
+                document.getElementById('empty-state').classList.remove('hidden');
+            } finally {
+                setLoading(false);
+                if (window.innerWidth < 1024) {
+                    setTimeout(() => { document.getElementById('result-container').scrollIntoView({ behavior: 'smooth' }); }, 100);
+                }
+            }
+        }
+
+        function renderContent(parsedData) {
+            const results = parsedData.results;
+            const voContainer = document.getElementById('vo-tab');
+            const capContainer = document.getElementById('cap-tab');
+            const brollContainer = document.getElementById('broll-tab');
+
+            // Global Copy All Button for VO
+            if (results.length > 1) {
+                const allVoText = results.map((item, index) => `--- VO ${index + 1} ---\n${item.vo_script}`).join('\n\n');
+                const copyAllVoDiv = document.createElement('div');
+                copyAllVoDiv.className = 'flex justify-end mb-4 animate-slide-up';
+                copyAllVoDiv.innerHTML = `
+                    <button onclick="copyContent(this, \`${allVoText.replace(/`/g, "'")}\`)" class="btn-generate text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-copy"></i> Copy Semua VO (1-${results.length})
+                    </button>
+                `;
+                voContainer.appendChild(copyAllVoDiv);
+            }
+
+            // B-Roll Master Shooting Conclusion
+            if (parsedData.shooting_conclusion && parsedData.shooting_conclusion.length > 0) {
+                const conclusionCard = document.createElement('div');
+                conclusionCard.className = 'neon-frame mb-6 animate-slide-up';
+                const conclusionCopy = parsedData.shooting_conclusion.join('\n');
+                const conclusionList = parsedData.shooting_conclusion.map(item =>
+                    `<li class="flex items-start gap-3"><i class="fa-solid fa-thumbtack text-brand mt-1"></i> <span class="text-sm text-zinc-200">${item}</span></li>`
+                ).join('');
+
+                conclusionCard.innerHTML = `
+                    <div class="neon-frame-inner p-5 rounded-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2 font-display"><i class="fa-solid fa-clipboard-list text-brand"></i> Checklist Syuting (Master Take)</h3>
+                            <button onclick="copyContent(this, \`${conclusionCopy.replace(/`/g, "'")}\`)" class="text-zinc-400 hover:text-white text-xs bg-white/5 px-3 py-1.5 rounded-lg border border-violet/30 transition-colors">
+                                <i class="fa-solid fa-copy mr-1"></i> Copy Checklist
+                            </button>
+                        </div>
+                        <p class="text-xs text-zinc-400 mb-4">Tips: Rekam list adegan ini sekaligus 1 kali. Potongan videonya tinggal diedit untuk dipakai di semua naskah VO.</p>
+                        <ul class="space-y-3">${conclusionList}</ul>
+                    </div>
+                `;
+                brollContainer.appendChild(conclusionCard);
+            }
+
+            // Render Individual Cards
+            results.forEach((item, index) => {
+                const itemNum = index + 1;
+
+                // 1. VO Card
+                const voCard = document.createElement('div');
+                voCard.className = 'glass-panel p-5 rounded-2xl border border-violet/20 shadow-lg relative animate-slide-up group hover:border-brand2/50 transition-colors';
+                voCard.style.animationDelay = `${index * 0.1}s`;
+                voCard.innerHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="bg-brand/15 text-brand px-3 py-1 rounded-full text-xs font-bold border border-brand/30">
+                            VO Option ${itemNum}
+                        </span>
+                        <span class="text-xs text-zinc-500 italic hidden md:block">Angle: ${item.hook_type_used}</span>
+                    </div>
+                    <p class="text-zinc-200 text-sm leading-relaxed whitespace-pre-wrap mb-10">${item.vo_script}</p>
+                    <button onclick="copyContent(this, \`${item.vo_script.replace(/`/g, "'")}\`)" class="absolute bottom-4 right-4 bg-white/5 hover:bg-white/10 text-zinc-300 border border-violet/30 text-xs font-medium px-4 py-2 rounded-lg transition-all flex items-center gap-2 shadow-sm group-hover:border-brand2/50 group-hover:text-white">
+                        <i class="fa-solid fa-copy"></i> Copy Naskah
+                    </button>
+                `;
+                voContainer.appendChild(voCard);
+
+                // 2. Caption Card
+                const capCard = document.createElement('div');
+                capCard.className = 'glass-panel p-5 rounded-2xl border border-violet/20 shadow-lg animate-slide-up mb-4';
+                capCard.style.animationDelay = `${index * 0.1}s`;
+                const tiktokCopyText = `${item.caption_tiktok}\n${item.hashtags_tiktok}`;
+                const shopeeCopyText = `${item.caption_shopee}\n${item.hashtags_shopee}`;
+                capCard.innerHTML = `
+                    <div class="mb-4">
+                        <span class="bg-white/5 text-zinc-300 px-3 py-1 rounded-full text-xs font-bold border border-violet/30">Caption Set ${itemNum}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-black/30 p-4 rounded-xl border border-white/5 relative group">
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="text-xs text-zinc-500 font-bold uppercase tracking-wider flex items-center gap-2"><i class="fa-brands fa-tiktok text-white"></i> TikTok</h4>
+                                <button onclick="copyContent(this, \`${tiktokCopyText.replace(/`/g, "'")}\`)" class="text-zinc-400 hover:text-white text-[10px] bg-white/5 px-2 py-1 rounded border border-violet/30 transition-colors">
+                                    <i class="fa-solid fa-copy mr-1"></i> Copy TikTok
+                                </button>
+                            </div>
+                            <p class="text-sm text-zinc-300 mb-2">${item.caption_tiktok}</p>
+                            <p class="text-sm text-brand2">${item.hashtags_tiktok}</p>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-xl border border-white/5 relative group">
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="text-xs text-zinc-500 font-bold uppercase tracking-wider flex items-center gap-2"><i class="fa-solid fa-bag-shopping text-brand"></i> Shopee</h4>
+                                <button onclick="copyContent(this, \`${shopeeCopyText.replace(/`/g, "'")}\`)" class="text-zinc-400 hover:text-white text-[10px] bg-white/5 px-2 py-1 rounded border border-violet/30 transition-colors">
+                                    <i class="fa-solid fa-copy mr-1"></i> Copy Shopee
+                                </button>
+                            </div>
+                            <p class="text-sm text-zinc-300 mb-2">${item.caption_shopee}</p>
+                            <p class="text-sm text-brand">${item.hashtags_shopee}</p>
+                        </div>
+                    </div>
+                `;
+                capContainer.appendChild(capCard);
+
+                // 3. B-Roll Card
+                const brollCard = document.createElement('div');
+                brollCard.className = 'glass-panel p-5 rounded-2xl border border-violet/20 shadow-lg animate-slide-up relative mb-4';
+                brollCard.style.animationDelay = `${index * 0.1}s`;
+                const brollHtmlList = item.broll_ideas.map(b => {
+                    const parts = b.split('|');
+                    const time = parts[0] ? parts[0].trim() : '';
+                    const cam = parts[1] ? parts[1].trim() : '';
+                    const desc = parts[2] ? parts[2].trim() : b;
+                    if(parts.length < 3) return `<li class="flex items-start gap-3"><i class="fa-solid fa-play text-brand text-xs mt-1"></i> <span class="text-sm text-zinc-300">${b}</span></li>`;
+                    return `
+                        <li class="flex flex-col md:flex-row md:items-start gap-2 md:gap-4 p-3 bg-black/30 rounded-lg border border-white/5">
+                            <span class="text-xs font-mono text-cyan bg-cyan/10 px-2 py-1 rounded min-w-[80px] text-center">${time}</span>
+                            <div class="flex-grow">
+                                <p class="text-sm text-zinc-200">${desc}</p>
+                                <p class="text-xs text-zinc-500 mt-1"><i class="fa-solid fa-video mr-1"></i> ${cam}</p>
+                            </div>
+                        </li>`;
+                }).join('');
+                const brollCopyText = item.broll_ideas.join('\n');
+                brollCard.innerHTML = `
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="bg-violet/15 text-violet px-3 py-1 rounded-full text-xs font-bold border border-violet/30">Directing B-Roll ${itemNum}</span>
+                        <button onclick="copyContent(this, \`${brollCopyText.replace(/`/g, "'")}\`)" class="text-zinc-400 hover:text-white text-xs bg-white/5 px-3 py-1.5 rounded-lg border border-violet/30 transition-colors">
+                            <i class="fa-solid fa-copy mr-1"></i> Copy B-Roll
+                        </button>
+                    </div>
+                    <ul class="space-y-2">${brollHtmlList}</ul>
+                `;
+                brollContainer.appendChild(brollCard);
+            });
+        }
+    </script>
+</body>
+</html>
