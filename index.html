@@ -540,12 +540,12 @@
         }
 
         const HOOK_TYPES = [
-            'Pain Point Kondisional — buka dengan "Kalau kamu sering [masalah/aktivitas sehari-hari yang related sama produk]..." lalu sambung ke masalah yang dirasain',
-            'Testimoni Ekspektasi Meleset — buka dengan "Awalnya aku kira ini cuma [ekspektasi biasa]..." lalu "Ternyata..." untuk reveal keunggulan yang nggak disangka',
-            'Kontras/Plot Twist — buka dengan pernyataan yang terkesan meremehkan lalu dipatahkan, pola "[Hal kecil/sepele] kayak gini... justru [kenyataan positifnya]"',
-            'Life-Hack/Alternatif Lebih Simpel — buka dengan "Banyak orang [kebiasaan lama yang ribet]... padahal ada cara yang lebih simpel" lalu perkenalkan produk sebagai jalan pintas',
-            'Transformasi Jujur — buka dengan "Jujur, setelah pakai [produk/kebiasaan baru]... aku jadi malas balik ke [cara lama]"'
-        ];
+    'Pain Point Kondisional — buka dengan "Kalau kamu sering [masalah/aktivitas sehari-hari yang related sama produk]..." lalu sambung ke masalah yang dirasain. CTA WAJIB pakai shape SOLUSI LANGSUNG: "Solusi buat kamu yang [masalah spesifik]..." atau "Ini jawaban buat [masalah spesifik], nggak perlu [cara lama] lagi..."',
+    'Testimoni Ekspektasi Meleset — buka dengan "Awalnya aku kira ini cuma [ekspektasi biasa]..." lalu "Ternyata..." untuk reveal keunggulan yang nggak disangka. CTA WAJIB pakai shape PENEGASAN VALUE: "Ini investasi kecil yang paling [manfaat]..." atau "Worth it banget buat [manfaat], nggak nyesel..."',
+    'Kontras/Plot Twist — buka dengan pernyataan yang terkesan meremehkan lalu dipatahkan, pola "[Hal kecil/sepele] kayak gini... justru [kenyataan positifnya]". CTA WAJIB pakai shape KESIMPULAN REFLEKTIF yang menoleh balik ke hal sepele di pembuka: "Kelihatannya kecil, tapi efeknya gede buat [manfaat]..." atau "Dari hal sesimpel ini, [manfaat] jadi kerasa banget..."',
+    'Life-Hack/Alternatif Lebih Simpel — buka dengan "Banyak orang [kebiasaan lama yang ribet]... padahal ada cara yang lebih simpel" lalu perkenalkan produk sebagai jalan pintas. CTA WAJIB pakai shape PERBANDINGAN PRAKTIS: "Daripada [cara lama], mending [pakai ini]..." atau "Ketimbang tetap [cara lama], ini jauh lebih [manfaat]..."',
+    'Transformasi Jujur — buka dengan "Jujur, setelah pakai [produk/kebiasaan baru]... aku jadi malas balik ke [cara lama]". CTA WAJIB pakai shape PERTANYAAN RETORIS: "Udah siap ngerasain [manfaat] tiap hari?" atau "Kenapa masih pakai [cara lama] kalau ada yang lebih [manfaat]?"'
+];
         
         let lastHookIndex = parseInt(localStorage.getItem('sansgen_hook_idx')) || 0;
         let geminiApiKey = localStorage.getItem('sansgen_api_key') || '';
@@ -719,7 +719,7 @@
             const dataKirim = {
                 contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
                 systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: { responseMimeType: "application/json", temperature: 0.85, topP: 0.96 }
+                generationConfig: { responseMimeType: "application/json", temperature: 0.85, topP: 0.96, maxOutputTokens: 8192 }
             };
 
             const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`, {
@@ -766,19 +766,24 @@ ATURAN UTAMA VO (WAJIB DIIKUTI 100%):
 3. DILARANG pakai bahasa kaku/iklan: "Memperkenalkan", "Solusi terbaik", "Hadir dengan", "Meningkatkan", "Apakah kamu mencari", "Jangan khawatir", "Mari kita bahas", "Berhenti scroll", "Review", "Unboxing".
 4. Hook (baris pertama & kedua) HARUS mengikuti salah satu pola di ANGLE HOOK yang ditentukan user, dan HARUS langsung masuk ke situasi/masalah/pernyataan nyata. Dilarang buka dengan pertanyaan generik seperti "Pernah nggak sih" atau "Siapa di sini".
 5. Body (bagian tengah): ceritakan produk seperti pengalaman pribadi yang mengalir, bukan daftar spesifikasi. Ubah setiap fitur/spesifikasi teknis dari deskripsi produk jadi manfaat nyata dalam skenario sehari-hari yang RELEVAN dengan produknya sendiri (sesuaikan dengan jenis produknya, jangan dipaksakan pakai skenario "gaming/nonton" kalau produknya bukan aksesori HP). Gunakan kata sambung ngobrol yang natural dan bervariasi: "Makanya", "Ternyata", "Nah,", "Terus", "Selain itu", "Jadi", "Karena", "Soalnya".
-6. CTA (baris terakhir): soft tapi urgency-nya kerasa. Variasikan, contoh yang boleh dipakai: "coba cek produk ini sekarang di keranjang", "langsung cek sekarang sebelum kehabisan", "langsung klik keranjang sekarang", "produk ini wajib masuk wishlist kamu", "langsung cek keranjang sebelum kehabisan stok". Dilarang pakai "beli sekarang" mentah.
-7. WAJIB HINDARI PENGULANGAN PERSIS: kalau dalam 1 batch ada 2 VO yang memakai pola hook/angle yang sama, kalimat pembuka DAN kalimat CTA-nya TIDAK BOLEH identik kata-per-kata dengan VO lain manapun di batch yang sama — wajib tulis ulang dengan pilihan kata berbeda meski maknanya serupa.
+6. CTA (1-2 baris terakhir): WAJIB terdiri dari DUA bagian berurutan, bukan cuma satu kalimat perintah polos:
+   (a) KALIMAT ALASAN dulu — menyimpulkan/menegaskan kenapa produk ini relevan SPESIFIK untuk masalah/situasi yang dibahas di hook & body VO tersebut (bukan alasan generik yang bisa ditempel ke VO manapun). Boleh pakai salah satu pendekatan ini: framing sebagai solusi langsung ("solusi buat kamu yang [masalah spesifik dari hook VO ini]"), perbandingan praktis ("daripada [cara lama yang ribet/mahal], mending [pakai produk ini]"), atau penegasan value ("ini salah satu [kategori produk] yang paling [manfaat utama VO ini]", "produk ini layak banget dicoba karena [alasan singkat]").
+   (b) BARU diikuti ajakan aksi singkat, variasikan: "langsung cek/klik keranjang sekarang", "cek sekarang sebelum kehabisan", "wajib masuk wishlist kamu", dll. Dilarang pakai "beli sekarang" mentah.
+   Bagian (a) HARUS ditulis ulang unik sesuai isi hook/body masing-masing VO — DILARANG memakai kalimat alasan generik yang sama berulang antar VO dalam satu batch.
+7. WAJIB HINDARI PENGULANGAN PERSIS: kalau dalam 1 batch ada 2 VO yang memakai pola hook/angle yang sama, kalimat pembuka DAN kalimat CTA-nya TIDAK BOLEH identik kata-per-kata dengan VO lain manapun di batch yang sama — wajib tulis ulang dengan pilihan kata berbeda meski maknanya serupa. Aturan anti-duplikasi ini berlaku untuk KEDUA bagian CTA di rule 6 — baik kalimat alasan (bagian a) MAUPUN ajakan aksi (bagian b) — dua-duanya wajib beda kata-per-kata di setiap VO dalam batch yang sama.
 8. WAJIB SPESIFIK & BERBASIS DATA: Setiap VO minimal menyebutkan 2 angka/spesifikasi KONKRET (kapasitas, ukuran, watt, kecepatan/level, material, durasi, garansi, sertifikasi, dll) yang diambil LANGSUNG dari deskripsi produk yang diberikan user — jangan generik tanpa angka ("baterainya awet" itu lemah, "baterainya 10.000mAh jadi bisa dipakai seharian" itu kuat). Dalam satu batch berisi banyak VO, ROTASI spesifikasi yang dibahas di tiap VO supaya keseluruhan spesifikasi produk (bukan cuma 2-3 poin yang itu-itu terus) ke-cover minimal sekali di salah satu VO pada batch tersebut.
 9. ANTI-DUPLIKASI KONTEN: User bisa generate ulang untuk produk dengan judul & deskripsi yang PERSIS SAMA di sesi/waktu yang berbeda. Setiap kali itu terjadi, kamu WAJIB menghasilkan kalimat, urutan skenario, contoh situasi, dan pilihan kata yang SEPENUHNYA BARU — jangan menulis ulang kalimat yang polanya sama seperti kemungkinan hasil generate sebelumnya untuk produk tersebut. Manfaatkan kode sesi unik yang diberikan di prompt user sebagai sinyal untuk mengeksplorasi sudut pandang, skenario harian, dan gaya kalimat yang berbeda dari biasanya, meski tetap ikuti semua aturan gaya bahasa di atas.
 10. JANGAN MENGARANG DATA/SPESIFIKASI: Semua angka, ukuran, kapasitas, watt, material, kode produk/seri, sertifikasi, atau klaim teknis dalam VO WAJIB diambil dari deskripsi produk yang diberikan user — DILARANG mengarang kode produk, nomor seri, atau data teknis yang TIDAK tertulis eksplisit di deskripsi. Kalau ingin variasi kalimat antar VO, variasikan cara penyampaian/skenarionya, BUKAN dengan menambahkan data yang tidak ada sumbernya.
 11. FORMAT PENULISAN ANGKA: SEMUA angka — baik angka kuantitas/ukuran/satuan (kapasitas, watt, ukuran, berat, durasi, harga) MAUPUN kode produk/nomor seri — WAJIB ditulis dalam bentuk ANGKA/DIGIT apa adanya, PERSIS seperti format aslinya di deskripsi produk. DILARANG mengeja angka jadi kata (DILARANG menulis "sepuluh ribu miliamper", "dua ratus empat puluh watt", "kosong empat dua" — yang benar: "10.000mAh", "240W", "PYG-042"). Penulisan angka dalam bentuk digit itu justru yang paling natural dan gampang dibaca di teleprompter, jangan bikin VO kelihatan lebih panjang dengan mengeja angka jadi kalimat.
+12. Setiap pola hook di ANGLE HOOK sudah dipasangkan dengan "shape CTA" wajibnya masing-masing. WAJIB ikuti shape itu. Kalau dalam 1 batch pola hook yang sama terpakai lagi (batch berisi lebih dari 5 VO), WAJIB pakai alternatif kalimat KEDUA dari shape yang sama (bukan mengulang kalimat pertama persis). Kalau masih terpakai lagi (batch lebih dari 10 VO), tetap pakai shape yang sama tapi ganti total pilihan katanya — DILARANG ada 2 VO dengan kalimat alasan CTA yang strukturnya mirip.
+13. DILARANG menyebut "keranjang kuning" atau menyebutkan warna keranjang apapun — cukup tulis "keranjang" saja tanpa embel-embel warna (istilah "keranjang kuning" itu branding khusus TikTok Shop, sedangkan konten ini juga dipakai untuk platform lain yang keranjangnya beda warna).
 
 ATURAN FORMATTING VO (TELEPROMPTER READY - SANGAT PENTING, PERHATIKAN BAIK-BAIK):
-Naskah dibagi jadi "kelompok napas" (breath group). Satu kelompok napas boleh berisi 1 baris atau beberapa baris pendek yang masih menyambung secara gramatikal (anak kalimat, rincian/list, kelanjutan tanpa jeda logis).
-- Di DALAM satu kelompok napas: pisahkan tiap baris dengan SATU ENTER (\\n) saja.
-- ANTAR kelompok napas (pindah ke ide/kalimat baru): pisahkan dengan DUA ENTER (\\n\\n) sebagai jeda napas panjang.
-- JANGAN menyamaratakan semua baris pakai jeda panjang. Variasikan: ada kelompok isi 1 baris, ada yang isi 2-4 baris pendek yang nyambung.
-- Total panjang: sekitar 9-14 baris pendek per VO, setara durasi baca santai 20-35 detik.
+Naskah dibagi jadi "kelompok napas" (breath group) pendek. MAYORITAS kelompok napas HARUS berisi HANYA 1 kalimat/klausa pendek (4-10 kata) — ini yang membuat naskah enak dibaca di teleprompter. Kelompok napas berisi 2-4 baris nyambung HANYA boleh dipakai untuk rincian/list singkat (contoh: "Bisa buat gaming,\nnonton,\nbelajar,"), bukan jadi kebiasaan default di semua bagian.
+- Di DALAM satu kelompok napas (rincian/list): pisahkan tiap baris dengan SATU ENTER (\n).
+- ANTAR kelompok napas (pindah kalimat/ide baru): WAJIB pisahkan dengan DUA ENTER (\n\n). Ini termasuk WAJIB berlaku antara baris pertama & kedua hook, antar tiap kalimat di body, DAN WAJIB antara bagian alasan CTA (rule 6a) dengan bagian ajakan aksi CTA (rule 6b).
+- DILARANG KERAS menggabungkan 2 kalimat penuh jadi satu baris panjang dengan titik di tengah (contoh yang SALAH dan tidak boleh terjadi: "...biar lebih hemat waktu. Yuk cek sekarang di keranjang." ditulis dalam satu baris) — setiap kalimat penuh wajib jadi kelompok napasnya sendiri yang terpisah.
+- Target panjang: MINIMAL 10 kelompok napas per VO, ideal 12-16 — JANGAN sampai di bawah 10 walau isinya terasa sudah cukup. Setara durasi baca santai 25-40 detik.
 
 CONTOH ASLI YANG HARUS KAMU TIRU RITME & GAYANYA (FEW-SHOT, 1 CONTOH PER POLA HOOK):
 
@@ -801,7 +806,7 @@ PENTING: 5 contoh di atas soal PRODUK KABEL hanya untuk kamu tiru RITME JEDA BAR
 
 ATURAN CAPTION & HASHTAGS:
 - TikTok: 1 kalimat natural memancing FYP sesuai isi VO + Maksimal 5 hashtag relevan (Fokus SEO).
-- Shopee: Sangat pendek (2-4 kata keyword produk) + Hashtag maksimal SEO mendekati 150 karakter + #SpillBawaBerkah.
+- Shopee: Sangat pendek (2-4 kata keyword produk) + Hashtag maksimal SEO mendekati 150 karakter. Sisipkan TEPAT SATU hashtag campaign dari pool ini (ROTASI, jangan selalu sama, dan JANGAN pakai lebih dari satu dalam 1 VO): #SpillBawaBerkah, #ViralDiShopeeVideo, #GratisOngkirRP0, #GakNyeselBeliIni, #Diskon50persen, #PromoNonStop. Posisi hashtag campaign ini boleh di mana saja dalam urutan hashtag (bukan wajib selalu di paling akhir) — selipkan senatural mungkin di antara hashtag SEO lainnya.
 
 ATURAN B-ROLL:
 - Di "shooting_conclusion", buat Master Checklist berisi 5-10 B-roll inti yang efisien (direkam 1x untuk dipakai berulang di semua VO). Format: "[Emoji] B-roll [Nomor] - [Judul] (Isi & kegunaan)"
@@ -818,7 +823,7 @@ Output WAJIB JSON murni tanpa markdown.
       "caption_tiktok": "1 kalimat natural",
       "hashtags_tiktok": "#tag1 #tag2",
       "caption_shopee": "2-4 kata keyword",
-      "hashtags_shopee": "#tag1 #tag2 #SpillBawaBerkah",
+      "hashtags_shopee": "#tag1 #tag2 #tag3",
       "broll_ideas": ["0:00-0:03 | Close Up | 📦 B-roll 1 - Hero Product"]
     }
   ],
@@ -839,17 +844,24 @@ ${hookInstructions}
 Generate ${count} paket sekarang dalam format JSON murni.`;
 
             try {
-                let jsonText = "";
-                try {
-                    console.log("Mencoba model gemini-3.5-flash...");
-                    jsonText = await fetchGeminiAPI("gemini-3.5-flash", geminiApiKey, userPrompt, systemPrompt);
-                } catch (e35) {
-                    console.log("gemini-3.5-flash gagal. Fallback ke gemini-3.1-flash-lite...");
-                    jsonText = await fetchGeminiAPI("gemini-3.1-flash-lite", geminiApiKey, userPrompt, systemPrompt);
+                const modelSequence = ["gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-3.5-flash"];
+                let parsedData = null;
+                let lastError = null;
+
+                for (const modelName of modelSequence) {
+                    try {
+                        console.log(`Mencoba model ${modelName}...`);
+                        let jsonText = await fetchGeminiAPI(modelName, geminiApiKey, userPrompt, systemPrompt);
+                        jsonText = jsonText.replace(/```json/gi, '').replace(/```/g, '').trim();
+                        parsedData = JSON.parse(jsonText);
+                        break;
+                    } catch (eAttempt) {
+                        console.log(`${modelName} gagal (${eAttempt.message}). Coba opsi berikutnya...`);
+                        lastError = eAttempt;
+                    }
                 }
-                
-                jsonText = jsonText.replace(/```json/gi, '').replace(/```/g, '').trim();
-                const parsedData = JSON.parse(jsonText);
+
+                if (!parsedData) throw lastError || new Error("Semua percobaan generate gagal.");
 
                 renderContent(parsedData);
                 showToast("Berhasil!", "Semua paket konten selesai dibuat dengan Gaya Referensimu. Cek tab lainnya!", "success");
