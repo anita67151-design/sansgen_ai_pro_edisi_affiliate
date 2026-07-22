@@ -307,6 +307,9 @@
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+            #loading-overlay, #loading-overlay *, .progress-fill {
+                animation-duration: revert !important; animation-iteration-count: revert !important;
+            }
         }
     </style>
 </head>
@@ -324,9 +327,9 @@
                     <div class="ring"></div>
                     <div class="core"><i class="fa-solid fa-fire-flame-curved text-xl"></i></div>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <h1 class="text-lg md:text-2xl font-bold font-display glow-text tracking-tight leading-tight">SansGen Pro</h1>
-                    <p class="text-[11px] text-zinc-500 hidden md:block tracking-wide uppercase">One-Click Viral Affiliate Content Engine</p>
+                    <p class="text-[9px] md:text-[11px] text-zinc-500 tracking-wide uppercase truncate">One-Click Viral Affiliate Content Engine</p>
                 </div>
             </div>
             <button onclick="toggleSettings()" aria-label="Pengaturan API Key" class="text-zinc-400 hover:text-white transition-all w-11 h-11 flex items-center justify-center rounded-xl hover:bg-white/5 active:scale-90 hover:rotate-45 duration-300">
@@ -544,7 +547,12 @@
     'Testimoni Ekspektasi Meleset — buka dengan "Awalnya aku kira ini cuma [ekspektasi biasa]..." lalu "Ternyata..." untuk reveal keunggulan yang nggak disangka. CTA WAJIB pakai shape PENEGASAN VALUE: "Ini investasi kecil yang paling [manfaat]..." atau "Worth it banget buat [manfaat], nggak nyesel..."',
     'Kontras/Plot Twist — buka dengan pernyataan yang terkesan meremehkan lalu dipatahkan, pola "[Hal kecil/sepele] kayak gini... justru [kenyataan positifnya]". CTA WAJIB pakai shape KESIMPULAN REFLEKTIF yang menoleh balik ke hal sepele di pembuka: "Kelihatannya kecil, tapi efeknya gede buat [manfaat]..." atau "Dari hal sesimpel ini, [manfaat] jadi kerasa banget..."',
     'Life-Hack/Alternatif Lebih Simpel — buka dengan "Banyak orang [kebiasaan lama yang ribet]... padahal ada cara yang lebih simpel" lalu perkenalkan produk sebagai jalan pintas. CTA WAJIB pakai shape PERBANDINGAN PRAKTIS: "Daripada [cara lama], mending [pakai ini]..." atau "Ketimbang tetap [cara lama], ini jauh lebih [manfaat]..."',
-    'Transformasi Jujur — buka dengan "Jujur, setelah pakai [produk/kebiasaan baru]... aku jadi malas balik ke [cara lama]". CTA WAJIB pakai shape PERTANYAAN RETORIS: "Udah siap ngerasain [manfaat] tiap hari?" atau "Kenapa masih pakai [cara lama] kalau ada yang lebih [manfaat]?"'
+    'Transformasi Jujur — buka dengan "Jujur, setelah pakai [produk/kebiasaan baru]... aku jadi malas balik ke [cara lama]". CTA WAJIB pakai shape PERTANYAAN RETORIS: "Udah siap ngerasain [manfaat] tiap hari?" atau "Kenapa masih pakai [cara lama] kalau ada yang lebih [manfaat]?"',
+    'Fakta/Statistik Mengejutkan — buka dengan pola "Tau nggak, [fakta atau kebiasaan umum yang mengejutkan terkait masalah relevan]..." lalu hubungkan ke masalah nyata sehari-hari. CTA WAJIB pakai shape PENEGASAN FAKTA: "Makanya penting banget punya [produk] yang [manfaat]..." atau "Nggak heran kalau sekarang banyak yang mulai beralih ke [kategori produk]..."',
+    'Warning/Alert — buka dengan peringatan langsung, pola "Stop [kebiasaan berisiko yang relevan ke masalah produk ini] kalau kamu masih...". CTA WAJIB pakai shape AJAKAN PROTEKTIF: "Lindungi [hal penting terkait produk] kamu mulai sekarang..." atau "Jangan tunggu rusak/telat dulu, [manfaat]..."',
+    'Cerita Orang Lain/Sosial Proof — buka dengan observasi ke orang lain, pola "Temanku/orang di sekitarku sampai [reaksi] pas lihat aku pakai [produk]...". CTA WAJIB pakai shape AJAKAN IKUTAN: "Sekarang giliran kamu ngerasain [manfaat]..." atau "Udah banyak yang nyoba dan [hasil positif], kamu juga bisa..."',
+    'Sebelum-Sesudah — buka dengan kontras kondisi, pola "Dulu [kondisi sebelum yang related masalah]... sekarang [kondisi sesudah pakai produk]". CTA WAJIB pakai shape PENEGASAN TRANSFORMASI: "Perubahannya kerasa banget cuma gara-gara [produk]..." atau "Nggak nyangka bisa sebeda ini cuma gara-gara [produk]..."',
+    'Rasa Penasaran/Cliffhanger — buka tanpa langsung sebut produknya, pola "Ada satu barang yang [pernyataan menggoda bikin penasaran]...". CTA WAJIB pakai shape REVEAL PENUTUP: "Itulah kenapa [produk] ini [manfaat]..." atau "Sekarang kamu tahu kenapa banyak yang cari [produk] ini..."'
 ];
         
         let lastHookIndex = parseInt(localStorage.getItem('sansgen_hook_idx')) || 0;
@@ -637,6 +645,12 @@
             if (isLoading) {
                 overlay.classList.remove('hidden'); overlay.classList.add('is-active', 'animate-fade-in');
                 startLoadingCaptions();
+                if (window.innerWidth < 1024) {
+                    setTimeout(() => {
+                        const rc = document.getElementById('result-container');
+                        if (rc) rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 50);
+                }
             } else {
                 overlay.classList.remove('is-active'); overlay.classList.add('hidden');
                 stopLoadingCaptions();
