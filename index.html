@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#04010f">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>SansGen AI Pro — Edisi Affiliate</title>
+    <title>SansGen — AI Affiliator Pro</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -24,15 +24,13 @@
                         body: ['"Sora"', 'sans-serif'],
                     },
                     colors: {
-                        void: '#030014',
-                        voidlight: '#08041a',
-                        panel: '#0c061f',
-                        cyan: '#00ffff',
-                        brand: '#ff6b00',
-                        brand2: '#ff006e',
-                        violet: '#a855f7',
-                        emerald: '#00ff88',
-                        amber: '#ffbe0b',
+                        void: '#04010f',
+                        voidlight: '#0a0620',
+                        panel: '#0d0821',
+                        cyan: '#00f0ff',
+                        brand: '#ff7a1a',
+                        brand2: '#ff2e9a',
+                        violet: '#8b5cf6',
                     },
                     animation: {
                         'gradient-x': 'gradient-x 4s ease infinite',
@@ -57,7 +55,6 @@
                         sheetUp: { '0%': { opacity: '0', transform: 'translateY(100%)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
                         pop: { '0%': { transform: 'scale(.85)', opacity: '.6' }, '100%': { transform: 'scale(1)', opacity: '1' } },
                         shimmer: { '0%': { 'background-position': '-200% 0' }, '100%': { 'background-position': '200% 0' } },
-                        pulseRing: { '0%': { transform: 'scale(0.8)', opacity: '0.5' }, '50%': { transform: 'scale(1.2)', opacity: '0.2' }, '100%': { transform: 'scale(0.8)', opacity: '0.5' } },
                     }
                 }
             }
@@ -70,7 +67,7 @@
         ::-webkit-scrollbar-thumb { background: #3f2a5c; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #ff2e9a; }
 
-        html, body { font-family: 'Sora', sans-serif; background: #030014; }
+        html, body { font-family: 'Sora', sans-serif; background: #04010f; }
         h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
         html { -webkit-tap-highlight-color: transparent; }
         * { -webkit-font-smoothing: antialiased; }
@@ -82,631 +79,316 @@
         .bg-scene {
             position: fixed; inset: 0; z-index: 0; pointer-events: none;
             background:
-                radial-gradient(ellipse 70% 50% at 10% -10%, rgba(255,107,0,0.22), transparent 65%),
-                radial-gradient(ellipse 60% 60% at 90% 10%, rgba(255,0,110,0.2), transparent 60%),
-                radial-gradient(ellipse 50% 50% at 50% 100%, rgba(0,255,255,0.12), transparent 65%),
-                radial-gradient(ellipse 40% 40% at 80% 80%, rgba(168,85,247,0.1), transparent 55%),
-                #030014;
+            radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255,122,26,0.15), transparent 70%),
+            radial-gradient(ellipse 55% 45% at 85% 15%, rgba(255,46,154,0.15), transparent 70%),
+            radial-gradient(ellipse 50% 50% at 50% 100%, rgba(0,240,255,0.1), transparent 70%), #04010f;
         }
         .bg-grid {
             position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background-image: 
-                linear-gradient(rgba(168,85,247,0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(168,85,247,0.1) 1px, transparent 1px),
-                linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
-            background-size: 60px 60px, 60px 60px, 20px 20px, 20px 20px;
-            mask-image: radial-gradient(ellipse 90% 70% at 50% 10%, black 15%, transparent 80%);
+            background-image: linear-gradient(rgba(139,92,246,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 10%, transparent 75%);
         }
-        .bg-grid::before {
-            content: '';
-            position: absolute; inset: 0;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(255,107,0,0.06) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(0,255,255,0.06) 0%, transparent 50%);
-            pointer-events: none;
-        }
-        .bg-scanlines {
-            position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.06;
-            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
-            animation: scanlines 8s linear infinite;
-        }
-        @keyframes scanlines {
-            0% { background-position: 0 0; }
-            100% { background-position: 0 8px; }
-        }
-        .bg-glow-orbs {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background: 
-                radial-gradient(ellipse 300px 200px at 15% 20%, rgba(255,107,0,0.15), transparent 70%),
-                radial-gradient(ellipse 250px 250px at 85% 30%, rgba(255,0,110,0.12), transparent 70%),
-                radial-gradient(ellipse 200px 200px at 50% 80%, rgba(0,255,255,0.08), transparent 70%);
-            animation: orbFloat 20s ease-in-out infinite;
-        }
-        @keyframes orbFloat {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -20px) scale(1.05); }
-            66% { transform: translate(-20px, 30px) scale(0.95); }
-        }
+        /* Subtle film-grain for a tactile, premium surface (no external asset) */
         .bg-grain {
-            position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .04; mix-blend-mode: overlay;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-            animation: grainShift 8s steps(10) infinite;
+            position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .03; mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
-        @keyframes grainShift { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-5px,5px); } 50% { transform: translate(5px,-5px); } 75% { transform: translate(-5px,-5px); } }
 
         .particle {
-            position: fixed; z-index: 1; pointer-events: none; border-radius: 999px;
-            background: radial-gradient(circle at 30% 30%, #fff, #00ffff 60%, transparent 70%);
-            box-shadow: 0 0 8px #00ffff, 0 0 20px #ff006e;
+            position: fixed; z-index: 0; pointer-events: none; border-radius: 999px;
+            background: rgba(255,255,255,0.6); box-shadow: 0 0 10px rgba(255,255,255,0.3);
             animation: particleUp linear infinite; opacity: 0; will-change: transform, opacity;
         }
         @keyframes particleUp {
-            0% { transform: translateY(0) translateX(0) scale(0.5); opacity: 0; }
-            15% { opacity: 0.9; transform: translateY(-10vh) translateX(10px) scale(1); }
-            50% { opacity: 0.5; transform: translateY(-50vh) translateX(-5px) scale(1.2); }
-            100% { transform: translateY(-120vh) translateX(20px) scale(0.3); opacity: 0; }
-        }
-
-        .particle-neon {
-            position: fixed; z-index: 1; pointer-events: none; border-radius: 2px;
-            background: linear-gradient(135deg, #ff6b00, #ff006e, #00ffff);
-            animation: particleNeon linear infinite; opacity: 0; will-change: transform, opacity;
-        }
-        @keyframes particleNeon {
-            0% { transform: translateY(100vh) translateX(0) rotate(0deg) scale(0); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 0.3; }
-            100% { transform: translateY(-120vh) translateX(50px) rotate(720deg) scale(1); opacity: 0; }
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-110vh) translateX(20px); opacity: 0; }
         }
 
         main, header, footer { position: relative; z-index: 10; }
 
         /* ---------- Surfaces ---------- */
         .glass-panel {
-            background: linear-gradient(135deg, rgba(12, 6, 31, 0.7), rgba(8, 4, 26, 0.5));
+            background: rgba(8, 5, 25, 0.6);
             backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.2);
             box-shadow: 
-                0 1px 0 0 rgba(255,255,255,0.05) inset,
-                0 2px 4px -2px rgba(0,0,0,0.5),
-                0 20px 50px -20px rgba(0,0,0,0.7),
-                0 0 0 1px rgba(0,255,255,0.03) inset;
-            transform: translateZ(0);
-            position: relative;
+                0 10px 40px -10px rgba(0, 0, 0, 0.7),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .glass-panel::before {
-            content: '';
-            position: absolute; inset: 0; border-radius: inherit;
-            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 50%, rgba(0,255,255,0.02) 100%);
-            pointer-events: none;
+        .glass-panel:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            background: rgba(8, 5, 25, 0.75);
+            box-shadow: 0 15px 50px -10px rgba(0, 0, 0, 0.8);
         }
         .neon-frame {
-            position: relative; border-radius: 1.25rem; padding: 1px;
-            background: linear-gradient(135deg, rgba(255,107,0,0.6), rgba(255,0,110,0.5), rgba(0,255,255,0.4), rgba(168,85,247,0.4));
+            position: relative; border-radius: 1.5rem; padding: 1.5px;
+            background: linear-gradient(135deg, #ff7a1a, #ff2e9a, #8b5cf6, #00f0ff);
             background-size: 300% 300%; animation: gradient-x 8s ease infinite;
-            box-shadow: 
-                0 0 30px -10px rgba(255,0,110,0.3),
-                0 0 60px -20px rgba(0,255,255,0.2),
-                inset 0 0 60px rgba(255,107,0,0.05);
+            box-shadow: 0 0 25px rgba(255, 46, 154, 0.2);
         }
         .neon-frame > .neon-frame-inner {
-            border-radius: calc(1.25rem - 1px); 
-            background: linear-gradient(180deg, rgba(12, 6, 31, 0.95), rgba(8, 4, 26, 0.92));
-            box-shadow: 0 1px 0 0 rgba(255,255,255,0.06) inset;
-            position: relative;
-            overflow: hidden;
-        }
-        .neon-frame > .neon-frame-inner::before {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0; height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(0,255,255,0.4), transparent);
-            opacity: 0.5;
+            border-radius: calc(1.5rem - 1.5px); background: rgba(8, 4, 22, 0.96);
+            box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.05);
         }
         .glow-text {
-            background-image: linear-gradient(90deg, #ff6b00, #ff006e, #00ffff, #a855f7, #ff6b00);
-            background-size: 400% auto; -webkit-background-clip: text; background-clip: text;
-            color: transparent; animation: gradient-x 6s linear infinite;
-            filter: drop-shadow(0 0 20px rgba(255,0,110,0.3));
-        }
-        .glow-text-subtle {
-            background-image: linear-gradient(90deg, #a855f7, #00ffff, #ff6b00);
+            background-image: linear-gradient(90deg, #ff7a1a, #ff2e9a, #00f0ff, #ff7a1a);
             background-size: 300% auto; -webkit-background-clip: text; background-clip: text;
-            color: transparent; animation: gradient-x 8s linear infinite;
+            color: transparent; animation: gradient-x 5s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 46, 154, 0.3));
         }
 
         /* ---------- Inputs ---------- */
         .cyber-input {
-            background: linear-gradient(180deg, rgba(4, 1, 20, 0.7), rgba(4, 1, 15, 0.5));
-            border: 1px solid rgba(168, 85, 247, 0.3);
-            transition: all .25s ease; font-size: 16px;
-            position: relative;
+            background: rgba(4, 1, 15, 0.4); border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 16px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+            border-radius: 0.85rem;
         }
         .cyber-input:focus { 
             outline: none; 
-            border-color: rgba(255,107,0,0.8); 
+            border-color: #00f0ff; 
             box-shadow: 
-                0 0 0 3px rgba(255,107,0,0.15), 
-                0 0 25px rgba(255,0,110,0.2),
-                0 0 0 1px rgba(0,255,255,0.3) inset;
-            background: linear-gradient(180deg, rgba(8, 4, 26, 0.8), rgba(4, 1, 20, 0.6));
+                0 0 0 4px rgba(0, 240, 255, 0.1),
+                0 0 20px rgba(0, 240, 255, 0.2),
+                0 0 8px rgba(255, 46, 154, 0.15);
+            background: rgba(4, 1, 15, 0.6);
         }
-        .cyber-input::placeholder { color: rgba(212,212,216,0.3); }
-        .cyber-input:hover { border-color: rgba(168, 85, 247, 0.5); }
-
-        .input-wrapper { position: relative; }
-        .input-wrapper::after {
-            content: '';
-            position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
-            background: linear-gradient(90deg, #ff6b00, #ff006e, #00ffff);
-            transition: width 0.3s ease, left 0.3s ease;
-            transform: translateX(-50%);
+        
+        /* ---------- Stepper ---------- */
+        .stepper-btn {
+            width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: .85rem;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(139, 92, 246, 0.3);
+            display: flex; align-items: center; justify-content: center; color: #e4e4e7;
+            transition: all .2s ease; font-size: 1.1rem; user-select: none;
         }
-        .input-wrapper:focus-within::after { width: 100%; left: 50%; }
-
+        .stepper-btn:hover { 
+            background: rgba(255,122,26,0.15); 
+            border-color: rgba(255,122,26,0.5); 
+            color: #fff;
+            box-shadow: 0 0 12px rgba(255,122,26,0.2);
+        }
+        .stepper-btn:active { transform: scale(0.92); }
+        .stepper-input {
+            width: 100%; text-align: center; background: transparent; border: none; outline: none;
+            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; color: #fff;
+            -moz-appearance: textfield;
+            border-radius: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        .stepper-input:focus {
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 0 0 2px rgba(0,240,255,0.1);
+        }
+        .stepper-input::-webkit-outer-spin-button, .stepper-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .stepper-input.pop-anim { animation: pop .3s cubic-bezier(.34,1.56,.64,1); }
+        
+        /* ---------- Range ---------- */
         input[type=range].cyber-range { 
-            -webkit-appearance: none; height: 8px; border-radius: 999px; 
-            background: linear-gradient(90deg, rgba(168,85,247,0.3), rgba(0,255,255,0.3)); 
-            outline: none; position: relative;
-        }
-        input[type=range].cyber-range::before {
-            content: '';
-            position: absolute; top: 50%; left: 0; right: 0; height: 2px;
-            background: linear-gradient(90deg, #ff6b00, #ff006e, #00ffff);
-            transform: translateY(-50%); border-radius: 999px;
+            -webkit-appearance: none; height: 6px; border-radius: 999px; 
+            background: linear-gradient(90deg, #ff7a1a, #ff2e9a, #00f0ff); 
+            outline: none; margin-top: 0.5rem;
         }
         input[type=range].cyber-range::-webkit-slider-thumb {
-            -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; 
-            background: radial-gradient(circle at 30% 30%, #fff, #00ffff 50%, #ff006e);
-            box-shadow: 
-                0 0 15px rgba(255,255,255,0.9), 
-                0 0 30px rgba(255,0,110,0.8),
-                0 0 0 4px rgba(4,1,15,0.8),
-                inset 0 -2px 4px rgba(0,0,0,0.2);
-            cursor: pointer; border: none;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; 
+            background: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 22px rgba(255,46,154,0.6); 
+            cursor: pointer; border: 3px solid #ff2e9a;
+            transition: all 0.2s ease;
         }
         input[type=range].cyber-range::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-            box-shadow: 
-                0 0 20px rgba(255,255,255,1), 
-                0 0 40px rgba(0,255,255,0.9),
-                0 0 0 4px rgba(4,1,15,0.8);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(0,240,255,0.8), 0 0 30px rgba(0,240,255,0.5);
         }
         input[type=range].cyber-range::-moz-range-thumb {
-            width: 24px; height: 24px; border-radius: 50%; 
-            background: radial-gradient(circle at 30% 30%, #fff, #00ffff 50%, #ff006e);
-            box-shadow: 
-                0 0 15px rgba(255,255,255,0.9), 
-                0 0 30px rgba(255,0,110,0.8),
-                0 0 0 4px rgba(4,1,15,0.8);
-            cursor: pointer; border: none;
+            width: 22px; height: 22px; border-radius: 50%; background: #fff; 
+            box-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 22px rgba(255,46,154,0.6); 
+            cursor: pointer; border: 3px solid #ff2e9a;
+        }
+        .cyber-input::placeholder { color: rgba(212,212,216,0.35); }
+
+        input[type=range].cyber-range { -webkit-appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg, #ff7a1a, #ff2e9a, #00f0ff); outline: none; }
+        input[type=range].cyber-range::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 22px rgba(255,46,154,0.6); cursor: pointer; border: 3px solid #ff2e9a;
+        }
+        input[type=range].cyber-range::-moz-range-thumb {
+            width: 22px; height: 22px; border-radius: 50%; background: #fff;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 22px rgba(255,46,154,0.6); cursor: pointer; border: 3px solid #ff2e9a;
         }
 
         /* Stepper for jumlah konten: geser ATAU ketik manual */
         .stepper-btn {
-            width: 3rem; height: 3rem; flex-shrink: 0; border-radius: 1rem;
-            background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
-            border: 1px solid rgba(168, 85, 247, 0.35);
+            width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: .85rem;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(139, 92, 246, 0.3);
             display: flex; align-items: center; justify-content: center; color: #e4e4e7;
-            transition: all .2s ease; font-size: 1.25rem; user-select: none;
-            position: relative; overflow: hidden;
+            transition: all .15s ease; font-size: 1.1rem; user-select: none;
         }
-        .stepper-btn::before {
-            content: '';
-            position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(255,107,0,0.2), rgba(255,0,110,0.1));
-            opacity: 0; transition: opacity 0.2s ease;
-        }
-        .stepper-btn:hover { 
-            background: linear-gradient(180deg, rgba(255,107,0,0.15), rgba(255,0,110,0.1));
-            border-color: rgba(255,107,0,0.6); color: #fff; 
-            box-shadow: 0 0 20px rgba(255,107,0,0.3);
-        }
-        .stepper-btn:hover::before { opacity: 1; }
-        .stepper-btn:active { transform: scale(0.9); }
+        .stepper-btn:hover { background: rgba(255,122,26,0.15); border-color: rgba(255,122,26,0.5); color: #fff; }
+        .stepper-btn:active { transform: scale(0.92); }
         .stepper-input {
             width: 100%; text-align: center; background: transparent; border: none; outline: none;
-            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.75rem; color: #fff;
+            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; color: #fff;
             -moz-appearance: textfield;
         }
         .stepper-input::-webkit-outer-spin-button, .stepper-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
         .stepper-input.pop-anim { animation: pop .3s cubic-bezier(.34,1.56,.64,1); }
-        .stepper-wrapper {
-            position: relative;
-            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-            border: 1px solid rgba(168, 85, 247, 0.25);
-            border-radius: 1rem;
+
+        /* ---------- Tabs ---------- */
+        .tab-btn {
+            position: relative; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(139, 92, 246, 0.15); 
+            color: #a1a1aa; 
+            margin-bottom: 2px;
+            border-radius: 0.85rem;
         }
-        .stepper-wrapper::before {
-            content: '';
-            position: absolute; inset: 0; border-radius: 1rem;
-            background: linear-gradient(135deg, rgba(0,255,255,0.05), transparent 50%, rgba(255,0,110,0.03));
-            pointer-events: none;
+        .tab-btn:hover { 
+            background: rgba(255, 255, 255, 0.06); 
+            color: #fff; 
+            border-color: rgba(255, 46, 154, 0.3); 
+        }
+        .tab-btn.active {
+            color: #fff; font-weight: 700; 
+            background: linear-gradient(135deg, rgba(255, 122, 26, 0.15), rgba(255, 46, 154, 0.15));
+            border-color: #ff2e9a; 
+            box-shadow: 0 0 24px rgba(255, 46, 154, 0.2);
+        }
+        .tab-btn.active::after {
+            content: ''; position: absolute; left: 10%; right: 10%; bottom: -1px; height: 2px;
+            background: linear-gradient(90deg, #ff7a1a, #ff2e9a, #00f0ff); background-size: 200% auto;
+            animation: gradient-x 3s linear infinite; border-radius: 2px;
         }
 
         /* ---------- Buttons ---------- */
         .btn-generate {
             position: relative; overflow: hidden;
-            background: linear-gradient(135deg, #ff6b00, #ff006e, #a855f7, #00ffff);
-            background-size: 400% 400%; animation: gradient-x 6s ease infinite; 
-            box-shadow: 
-                0 10px 40px rgba(255,0,110,0.35),
-                0 0 0 1px rgba(255,255,255,0.1) inset,
-                0 0 60px -20px rgba(0,255,255,0.3);
+            background: linear-gradient(135deg, #ff7a1a, #ff2e9a, #8b5cf6, #00f0ff);
+            background-size: 300% 300%; animation: gradient-x 6s ease infinite; 
+            box-shadow: 0 8px 32px rgba(255, 46, 154, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.1);
         }
         .btn-generate::before {
             content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease;
-            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
             background-size: 220% 100%; animation: shimmer 2.4s linear infinite;
         }
         .btn-generate:hover { 
-            box-shadow: 
-                0 10px 50px rgba(0, 255, 255, 0.45),
-                0 0 0 1px rgba(255,255,255,0.15) inset,
-                0 0 80px -15px rgba(255,107,0,0.4);
-            transform: translateY(-2px);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 240, 255, 0.4);
+            border-color: rgba(255,255,255,0.25);
         }
         .btn-generate:hover::before { opacity: 1; }
-        .btn-generate:active { transform: scale(0.97) translateY(0); }
-        .btn-generate:disabled { animation: none; opacity: 0.5; transform: none; box-shadow: 0 4px 20px rgba(255,0,110,0.2); }
-        .btn-generate .btn-glow {
-            position: absolute; inset: -2px; border-radius: inherit;
-            background: linear-gradient(135deg, #ff6b00, #ff006e, #00ffff, #a855f7);
-            background-size: 400% 400%; animation: gradient-x 6s ease infinite;
-            filter: blur(12px); opacity: 0.6; z-index: -1;
-            transition: opacity 0.3s ease, filter 0.3s ease;
-        }
-        .btn-generate:hover .btn-glow { opacity: 0.9; filter: blur(20px); }
-
-        .btn-ghost {
-            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); 
-            border: 1px solid rgba(168, 85, 247, 0.3); color: #d4d4d8;
-            transition: all .2s ease; position: relative; overflow: hidden;
-        }
-        .btn-ghost::before {
-            content: '';
-            position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(0,255,255,0.1));
-            opacity: 0; transition: opacity 0.2s ease;
-        }
-        .btn-ghost:hover { 
-            background: linear-gradient(180deg, rgba(255,107,0,0.1), rgba(255,0,110,0.08)); 
-            border-color: rgba(255,0,110,0.5); color: #fff; 
-            box-shadow: 0 0 25px rgba(255,0,110,0.2);
-        }
-        .btn-ghost:hover::before { opacity: 1; }
-        .btn-ghost:active { transform: scale(0.96); }
-
-        /* ---------- Tabs ---------- */
-        .tabs-scroll { position: relative; }
-        .tabs-scroll::after {
-            content: ''; position: absolute; top: 0; right: 0; bottom: 4px; width: 32px; pointer-events: none;
-            background: linear-gradient(90deg, transparent, #04010f 90%);
-        }
-        @media (min-width: 1024px) { .tabs-scroll::after { display: none; } }
-        .tab-btn {
-            position: relative; transition: all .25s ease; 
-            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-            border: 1px solid rgba(168, 85, 247, 0.25); color: #d4d4d8; margin-bottom: 2px; scroll-snap-align: start;
-        }
-        .tab-btn:hover { 
-            background: linear-gradient(180deg, rgba(255,107,0,0.1), rgba(255,0,110,0.08)); 
-            color: #fff; border-color: rgba(255,0,110,0.5); 
-            box-shadow: 0 0 20px rgba(255,0,110,0.15);
-        }
-        .tab-btn.active {
-            color: #fff; font-weight: 600; 
-            background: linear-gradient(135deg, rgba(255,107,0,0.25), rgba(255,0,110,0.2), rgba(0,255,255,0.15), rgba(168,85,247,0.15));
-            border-color: rgba(255,107,0,0.6); 
-            box-shadow: 
-                0 0 25px rgba(255,0,110,0.2),
-                0 0 0 1px rgba(0,255,255,0.2) inset;
-        }
+        .btn-generate:active { transform: scale(0.95); }
         .tab-btn.active::after {
-            content: ''; position: absolute; left: 12%; right: 12%; bottom: -1px; height: 3px;
-            background: linear-gradient(90deg, #ff6b00, #ff006e, #00ffff, #a855f7); background-size: 300% auto;
+            content: ''; position: absolute; left: 10%; right: 10%; bottom: -1px; height: 2px;
+            background: linear-gradient(90deg, #ff7a1a, #ff2e9a, #00f0ff); background-size: 200% auto;
             animation: gradient-x 3s linear infinite; border-radius: 2px;
-            box-shadow: 0 0 10px rgba(0,255,255,0.5);
         }
-        .tab-btn::before {
-            content: '';
-            position: absolute; inset: 0; border-radius: inherit;
-            background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent 50%);
-            opacity: 0; transition: opacity 0.2s;
-        }
-        .tab-btn:hover::before { opacity: 1; }
         .tab-btn.attn-pulse { animation: tabAttn 1.1s ease-in-out 3; }
         @keyframes tabAttn {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,255,0); transform: scale(1); }
-            50% { box-shadow: 0 0 0 8px rgba(0,255,255,0.2); transform: scale(1.04); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0,240,255,0); transform: scale(1); }
+            50% { box-shadow: 0 0 0 6px rgba(0,240,255,0.18); transform: scale(1.04); }
         }
 
         /* ---------- Logo ---------- */
-        .logo-core { position: relative; width: 3rem; height: 3rem; flex-shrink: 0; }
+        .logo-core { position: relative; width: 2.6rem; height: 2.6rem; }
         .logo-core .ring {
-            position: absolute; inset: -8px; border-radius: 999px;
-            background: conic-gradient(from 0deg, #ff6b00, #ff006e, #00ffff, #a855f7, #ff6b00); 
-            animation: spin 6s linear infinite; filter: blur(2px);
-            opacity: 0.8;
-        }
-        .logo-core .ring::before {
-            content: '';
-            position: absolute; inset: 4px; border-radius: 999px;
-            background: conic-gradient(from 180deg, #00ffff, #a855f7, #ff6b00, #ff006e, #00ffff); 
-            animation: spin 8s linear infinite reverse; filter: blur(1px);
-            opacity: 0.5;
+            position: absolute; inset: -6px; border-radius: 999px;
+            background: conic-gradient(from 0deg, #ff7a1a, #ff2e9a, #00f0ff, #ff7a1a); animation: spin 4s linear infinite; filter: blur(1px);
         }
         .logo-core .core {
-            position: absolute; inset: 0; border-radius: 1rem; 
-            background: linear-gradient(135deg, #030014 0%, #0c061f 50%, #08041a 100%);
-            display: flex; align-items: center; justify-content: center; 
-            box-shadow: 
-                0 0 30px rgba(255,0,110,0.4),
-                0 0 60px rgba(0,255,255,0.2),
-                inset 0 1px 0 rgba(255,255,255,0.1),
-                inset 0 -1px 0 rgba(0,0,0,0.5);
-            border: 1px solid rgba(168,85,247,0.3);
-            overflow: hidden;
-        }
-        .logo-core .core::before {
-            content: '';
-            position: absolute; inset: 0;
-            background: 
-                radial-gradient(ellipse at 30% 30%, rgba(0,255,255,0.15), transparent 60%),
-                radial-gradient(ellipse at 70% 70%, rgba(255,0,110,0.1), transparent 60%);
-            pointer-events: none;
-        }
-        .logo-core .core svg { width: 1.6rem; height: 1.6rem; filter: drop-shadow(0 0 8px rgba(0,255,255,0.6)); }
-        .logo-core .core .logo-spark {
-            position: absolute; width: 4px; height: 4px; border-radius: 50%;
-            background: #fff; box-shadow: 0 0 6px #fff, 0 0 12px #00ffff;
-            animation: logoSpark 3s ease-in-out infinite;
-        }
-        .logo-core .core .logo-spark:nth-child(1) { top: 15%; left: 20%; animation-delay: 0s; }
-        .logo-core .core .logo-spark:nth-child(2) { top: 25%; right: 15%; animation-delay: 0.7s; }
-        .logo-core .core .logo-spark:nth-child(3) { bottom: 20%; right: 25%; animation-delay: 1.4s; }
-        .logo-core .core .logo-spark:nth-child(4) { bottom: 15%; left: 15%; animation-delay: 2.1s; }
-        @keyframes logoSpark {
-            0%, 100% { opacity: 0; transform: scale(0.5); }
-            50% { opacity: 1; transform: scale(1.2); }
+            position: absolute; inset: 0; border-radius: .9rem; background: linear-gradient(135deg, #ff7a1a, #ff2e9a);
+            display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 0 22px rgba(255,46,154,0.45);
         }
 
-        /* Logo text gradient */
-        .logo-text-gradient {
-            background: linear-gradient(135deg, #fff 0%, #00ffff 30%, #ff006e 60%, #ffbe0b 100%);
-            background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
-            color: transparent; animation: gradient-x 4s linear infinite;
+        /* ---------- Mascot Loading ---------- */
+        .mascot-wrap { width: 240px; height: 240px; position: relative; display: flex; align-items: center; justify-content: center; }
+        .mascot-float {
+            animation: mascotLaunch 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(0,240,255,0.6)) drop-shadow(0 0 10px rgba(255,46,154,0.4));
+            z-index: 2;
         }
-
-        /* ---------- Mascot ---------- */
-        .mascot-wrap { width: 220px; height: 220px; position: relative; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)); }
-        .mascot-float { animation: floatY 3s ease-in-out infinite; transform-origin: center; }
-        .mascot-shadow { animation: shadowPulse 3s ease-in-out infinite; transform-origin: center; }
-        @keyframes shadowPulse { 0%,100% { transform: scaleX(1); opacity: .35; } 50% { transform: scaleX(0.75); opacity: .2; } }
-        .mascot-eye { animation: blinkEye 4s ease-in-out infinite; transform-origin: center; }
-        .mascot-eye.delay { animation-delay: .08s; }
-        @keyframes blinkEye { 0%, 88%, 100% { transform: scaleY(1); } 92% { transform: scaleY(0.08); } }
-        .mascot-wing-l { animation: flapL 1.6s ease-in-out infinite; transform-origin: 60% 50%; }
-        .mascot-wing-r { animation: flapR 1.6s ease-in-out infinite; transform-origin: 40% 50%; }
-        @keyframes flapL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-18deg); } }
-        @keyframes flapR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(18deg); } }
-        .mascot-tail { animation: tailWag 2s ease-in-out infinite; transform-origin: 50% 15%; }
-        @keyframes tailWag { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
-        .sparkle { position: absolute; animation: sparkleFloat 2.5s ease-in-out infinite; opacity: 0; filter: drop-shadow(0 0 4px currentColor); }
-        @keyframes sparkleFloat { 0% { opacity: 0; transform: translateY(8px) scale(0.4) rotate(0deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px) scale(1) rotate(120deg); } }
-        @keyframes pulseRing {
-            0% { transform: scale(0.8); opacity: 0.5; }
-            50% { transform: scale(1.2); opacity: 0.2; }
-            100% { transform: scale(0.8); opacity: 0.5; }
+        @keyframes mascotLaunch {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+        .mascot-ring { 
+            position: absolute; width: 100%; height: 100%; border-radius: 50%;
+            border: 2px solid rgba(0, 240, 255, 0.2);
+            animation: ringPulse 2s ease-in-out infinite; 
+        }
+        @keyframes ringPulse { 
+            0% { transform: scale(0.8); opacity: 0; } 
+            50% { opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; } 
         }
 
         /* ---------- Loading overlay ---------- */
         #loading-overlay {
             position: absolute; inset: 0; z-index: 40; display: none;
             flex-direction: column; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, rgba(4,1,20,0.9) 0%, rgba(3,0,20,0.85) 100%); 
-            backdrop-filter: blur(20px); border-radius: 1.25rem;
-            border: 1px solid rgba(168,85,247,0.2);
+            background: rgba(4,1,15,0.8); backdrop-filter: blur(24px); border-radius: 1.25rem;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
         }
         #loading-overlay.is-active { display: flex; }
-        .loading-caption { transition: opacity .4s ease, transform .4s ease; }
-        .loading-caption.swap-out { opacity: 0; transform: translateY(8px); }
-        .progress-track { width: 280px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; position: relative; box-shadow: inset 0 2px 8px rgba(0,0,0,0.5); }
+        .loading-caption { transition: opacity .35s ease, transform .35s ease; }
+        .loading-caption.swap-out { opacity: 0; transform: translateY(6px); }
+        .progress-track { width: 260px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; position: relative; border: 1px solid rgba(139,92,246,0.12); }
         .progress-fill {
-            position: absolute; top:0; left: -50%; width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, #ff6b00, #ff006e, #00ffff, #a855f7, transparent);
-            background-size: 200% 100%; animation: progressSlide 1.5s ease-in-out infinite, gradient-x 3s linear infinite; border-radius: 999px;
-            box-shadow: 0 0 15px rgba(0,255,255,0.5), 0 0 30px rgba(255,0,110,0.3);
+            position: absolute; top:0; left: -40%; width: 40%; height: 100%;
+            background: linear-gradient(90deg, transparent, #ff7a1a 20%, #ff2e9a 50%, #00f0ff 80%, transparent);
+            animation: progressSlide 1.5s ease-in-out infinite;
+            border-radius: 999px;
         }
-        @keyframes progressSlide { 0% { left: -50%; } 100% { left: 100%; } }
+        @keyframes progressSlide { 0% { left: -40%; } 100% { left: 100%; } }
         .empty-orb {
-            width: 6.5rem; height: 6.5rem; border-radius: 999px;
-            background: radial-gradient(circle at 30% 30%, rgba(255,107,0,0.4), rgba(255,0,110,0.2) 50%, rgba(0,255,255,0.15) 70%, transparent 85%);
+            width: 6rem; height: 6rem; border-radius: 999px;
+            background: radial-gradient(circle at 30% 30%, rgba(255,122,26,0.3), rgba(255,46,154,0.15) 60%, transparent 75%);
             display: flex; align-items: center; justify-content: center; animation: pulseGlow 3s ease-in-out infinite;
-            box-shadow: 
-                0 0 40px rgba(255,0,110,0.3),
-                0 0 80px rgba(0,255,255,0.15),
-                inset 0 1px 0 rgba(255,255,255,0.1);
-            border: 1px solid rgba(168,85,247,0.3);
+            border: 1px solid rgba(139,92,246,0.2);
+            box-shadow: 0 0 30px rgba(255,46,154,0.15);
         }
 
         /* ---------- Mobile bottom action bar ---------- */
         #mobile-actionbar {
             position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-            background: linear-gradient(180deg, rgba(3,0,20,0.95), rgba(3,0,20,0.88)); 
-            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-            border-top: 1px solid rgba(168, 85, 247, 0.3);
-            padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom, 0px));
-            box-shadow: 
-                0 -20px 50px -20px rgba(0,0,0,0.7),
-                0 -1px 0 rgba(255,255,255,0.05) inset;
+            background: rgba(8, 4, 24, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(139, 92, 246, 0.25);
+            padding: .65rem .9rem calc(.65rem + env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -12px 30px -12px rgba(0,0,0,0.55);
         }
         @media (min-width: 1024px) { #mobile-actionbar { display: none; } }
-        .content-safe-bottom { padding-bottom: 6.5rem; }
-        @media (min-width: 1024px) { .content-safe-bottom { padding-bottom: 2rem; } }
+        .content-safe-bottom { padding-bottom: 5.75rem; }
+        @media (min-width: 1024px) { .content-safe-bottom { padding-bottom: 1.5rem; } }
 
         /* ---------- Settings modal: centered on desktop, bottom-sheet on mobile ---------- */
-        #settings-content-outer { transform: translateY(100%); transition: transform .35s cubic-bezier(.16,1,.3,1); }
+        #settings-content-outer { transform: translateY(100%); transition: transform .32s cubic-bezier(.16,1,.3,1); }
         #settings-content-outer.modal-open { transform: translateY(0); }
         #settings-modal { align-items: flex-end; }
-        #settings-modal .neon-frame-inner { border-radius: 1.5rem 1.5rem 0 0; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
-        .sheet-handle { width: 48px; height: 5px; border-radius: 999px; background: linear-gradient(90deg, transparent, rgba(168,85,247,0.4), transparent); margin: 0 auto .75rem; }
+        #settings-modal .neon-frame-inner { border-radius: 1.4rem 1.4rem 0 0; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+        .sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.18); margin: 0 auto .75rem; }
         @media (min-width: 768px) {
             #settings-modal { align-items: center; }
-            #settings-content-outer { transform: scale(.95); transition: transform .25s cubic-bezier(.16,1,.3,1); }
+            #settings-content-outer { transform: scale(.95); transition: transform .22s cubic-bezier(.16,1,.3,1); }
             #settings-content-outer.modal-open { transform: scale(1); }
-            #settings-modal .neon-frame-inner { border-radius: 1.5rem; padding-bottom: 1.5rem; }
+            #settings-modal .neon-frame-inner { border-radius: 1.4rem; padding-bottom: 1.5rem; }
             .sheet-handle { display: none; }
         }
 
         /* ---------- Result card accents ---------- */
-        .card-accent { border-left: 3px solid transparent; position: relative; }
-        .card-accent::before {
-            content: '';
-            position: absolute; left: -3px; top: 0; bottom: 0; width: 3px;
-            opacity: 0; transition: opacity 0.3s ease;
-        }
-        .card-accent:hover::before { opacity: 1; }
-        .card-accent-vo { border-left-color: rgba(255,107,0,0.6); }
-        .card-accent-vo::before { background: linear-gradient(180deg, #ff6b00, #ff006e, #00ffff); box-shadow: 0 0 15px #ff6b00; }
-        .card-accent-cap { border-left-color: rgba(168,85,247,0.6); }
-        .card-accent-cap::before { background: linear-gradient(180deg, #a855f7, #00ffff, #ff006e); box-shadow: 0 0 15px #a855f7; }
-        .card-accent-broll { border-left-color: rgba(0,255,255,0.55); }
-        .card-accent-broll::before { background: linear-gradient(180deg, #00ffff, #00ff88, #ffbe0b); box-shadow: 0 0 15px #00ffff; }
-
-        /* ---------- Input focus glow ---------- */
-        .cyber-input {
-            background: rgba(4, 1, 15, 0.7); border: 1px solid rgba(168, 85, 247, 0.3);
-            transition: all .25s ease; font-size: 16px; /* prevents iOS auto-zoom on focus */
-        }
-        .cyber-input:focus { 
-            outline: none; border-color: rgba(255,107,0,0.8); 
-            box-shadow: 
-                0 0 0 3px rgba(255,107,0,0.15), 
-                0 0 25px rgba(255,0,110,0.2),
-                0 0 40px rgba(0,255,255,0.1),
-                inset 0 1px 0 rgba(255,255,255,0.05);
-            background: rgba(12, 6, 31, 0.9);
-        }
-        .cyber-input::placeholder { color: rgba(212,212,216,0.35); }
-        .cyber-input:hover { border-color: rgba(168,85,247,0.5); }
-
-        input[type=range].cyber-range { 
-            -webkit-appearance: none; height: 8px; border-radius: 999px; 
-            background: linear-gradient(90deg, #ff6b00, #ff006e, #00ffff, #a855f7); 
-            outline: none; position: relative;
-        }
-        input[type=range].cyber-range::before {
-            content: '';
-            position: absolute; top: 50%; left: 0; right: 0; height: 4px;
-            background: rgba(0,0,0,0.3); border-radius: 999px; transform: translateY(-50%);
-            pointer-events: none;
-        }
-        input[type=range].cyber-range::-webkit-slider-thumb {
-            -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff;
-            box-shadow: 
-                0 0 15px rgba(255,255,255,0.9), 
-                0 0 30px rgba(255,0,110,0.7),
-                0 0 40px rgba(0,255,255,0.4),
-                inset 0 -3px 8px rgba(0,0,0,0.2);
-            cursor: pointer; border: 3px solid #ff006e;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        input[type=range].cyber-range::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-            box-shadow: 
-                0 0 20px rgba(255,255,255,1), 
-                0 0 40px rgba(255,0,110,0.9),
-                0 0 50px rgba(0,255,255,0.6);
-        }
-        input[type=range].cyber-range::-moz-range-thumb {
-            width: 26px; height: 26px; border-radius: 50%; background: #fff;
-            box-shadow: 
-                0 0 15px rgba(255,255,255,0.9), 
-                0 0 30px rgba(255,0,110,0.7),
-                0 0 40px rgba(0,255,255,0.4);
-            cursor: pointer; border: 3px solid #ff006e;
-        }
-
-        /* Stepper for jumlah konten: slide ATAU ketik manual */
-        .stepper-btn {
-            width: 3rem; height: 3rem; flex-shrink: 0; border-radius: 1rem;
-            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); 
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            display: flex; align-items: center; justify-content: center; color: #e4e4e7;
-            transition: all .2s ease; font-size: 1.25rem; user-select: none;
-        }
-        .stepper-btn:hover { 
-            background: linear-gradient(180deg, rgba(255,107,0,0.15), rgba(255,0,110,0.1)); 
-            border-color: rgba(255,107,0,0.6); color: #fff; 
-            box-shadow: 0 0 20px rgba(255,0,110,0.2);
-        }
-        .stepper-btn:active { transform: scale(0.9); }
-        .stepper-input {
-            width: 100%; text-align: center; background: transparent; border: none; outline: none;
-            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.75rem; color: #fff;
-            -moz-appearance: textfield;
-        }
-        .stepper-input::-webkit-outer-spin-button, .stepper-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-        .stepper-input.pop-anim { animation: pop .3s cubic-bezier(.34,1.56,.64,1); }
-
-        /* ---------- Neon Frame Enhanced ---------- */
-        .neon-frame {
-            position: relative; border-radius: 1.25rem; padding: 1px;
-            background: linear-gradient(135deg, rgba(255,107,0,0.5), rgba(255,0,110,0.5), rgba(0,255,255,0.5), rgba(168,85,247,0.5));
-            background-size: 300% 300%; animation: gradient-x 8s ease infinite;
-            box-shadow: 
-                0 25px 60px -24px rgba(255,0,110,0.3),
-                0 0 0 1px rgba(168,85,247,0.1) inset;
-        }
-        .neon-frame::before {
-            content: '';
-            position: absolute; inset: 1px; border-radius: 1.15rem;
-            background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent);
-            pointer-events: none;
-        }
-        .neon-frame > .neon-frame-inner {
-            border-radius: calc(1.25rem - 1px); background: rgba(8, 4, 26, 0.95);
-            box-shadow: 
-                0 1px 0 0 rgba(255,255,255,0.06) inset,
-                0 -1px 0 rgba(0,0,0,0.3) inset;
-            border: 1px solid rgba(168,85,247,0.1);
-        }
-
-        /* ---------- Card hover effects ---------- */
-        .glass-panel {
-            background: linear-gradient(135deg, rgba(12, 6, 31, 0.7) 0%, rgba(8, 4, 26, 0.6) 100%);
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(168, 85, 247, 0.2);
-            box-shadow: 
-                0 1px 0 0 rgba(255,255,255,0.05) inset, 
-                0 24px 60px -24px rgba(0,0,0,0.7),
-                0 0 0 1px rgba(168,85,247,0.05) inset;
-            transform: translateZ(0);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .glass-panel:hover {
-            border-color: rgba(168,85,247,0.4);
-            box-shadow: 
-                0 1px 0 0 rgba(255,255,255,0.08) inset, 
-                0 32px 80px -28px rgba(0,0,0,0.8),
-                0 0 0 1px rgba(168,85,247,0.1) inset,
-                0 0 40px -10px rgba(0,255,255,0.1);
-        }
-
-        /* ---------- Scrollbar ---------- */
-        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { 
-            background: linear-gradient(180deg, #ff6b00, #ff006e, #00ffff, #a855f7); 
-            border-radius: 4px; border: 2px solid transparent; background-clip: padding-box;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background-clip: padding-box; }
+        .card-accent { border-left: 3px solid transparent; }
+        .card-accent-vo { border-left-color: rgba(255,122,26,0.55); }
+        .card-accent-cap { border-left-color: rgba(139,92,246,0.55); }
+        .card-accent-broll { border-left-color: rgba(0,240,255,0.5); }
 
         /* Focus visibility for keyboard users */
         a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-            outline: 2px solid rgba(0,255,255,0.8); outline-offset: 2px;
+            outline: 2px solid rgba(0,240,255,0.6); outline-offset: 2px;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -720,49 +402,26 @@
 <body class="text-zinc-300 min-h-screen flex flex-col selection:bg-brand2 selection:text-white">
 
     <div class="bg-scene"></div>
-    <div class="bg-glow-orbs"></div>
     <div class="bg-grid"></div>
-    <div class="bg-scanlines"></div>
     <div class="bg-grain"></div>
     <div id="particles"></div>
-    <div id="particles-neon"></div>
 
     <header class="glass-panel sticky top-0 z-50 border-b border-violet/20">
         <div class="max-w-6xl mx-auto px-4 py-3.5 md:py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3.5">
-                <div class="logo-core">
-                    <div class="ring"></div>
-                    <div class="ring" style="animation-duration: 10s;"></div>
-                    <div class="core">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4Z" stroke="url(#logoGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M24 12V36" stroke="url(#logoGradient)" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M12 24H36" stroke="url(#logoGradient)" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="24" cy="24" r="6" fill="url(#logoGradient)"/>
-                            <defs>
-                                <linearGradient id="logoGradient" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FF6B00"/>
-                                    <stop offset="25%" stop-color="#FF006E"/>
-                                    <stop offset="50%" stop-color="#00FFFF"/>
-                                    <stop offset="75%" stop-color="#A855F7"/>
-                                    <stop offset="100%" stop-color="#FFBE0B"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                        <span class="logo-spark"></span>
-                        <span class="logo-spark"></span>
-                        <span class="logo-spark"></span>
-                        <span class="logo-spark"></span>
+            <div class="flex items-center gap-3">
+                                <div class="relative w-14 h-14 md:w-16 md:h-16 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-br from-brand/20 via-brand2/30 to-cyan/20 blur-2xl animate-pulse-glow"></div>
+                    <div class="relative w-full h-full rounded-full border-2 border-white/10 overflow-hidden shadow-2xl bg-[#080416]">
+                        <img src="sansgen_ai_pro_edisi_affiliate.png" alt="Logo" class="w-full h-full object-cover scale-125 object-top">
                     </div>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-lg md:text-2xl font-bold font-display logo-text-gradient tracking-tight leading-tight">SansGen AI Pro</h1>
-                    <p class="text-[9px] md:text-[11px] text-zinc-500 tracking-widest uppercase truncate">Edisi Affiliate • One-Click Viral Content Engine</p>
+                    <h1 class="text-lg md:text-2xl font-bold font-display glow-text tracking-tight leading-tight">SansGen Pro</h1>
+                    <p class="text-[9px] md:text-[11px] text-zinc-500 tracking-wide uppercase truncate">One-Click Viral Affiliate Content Engine</p>
                 </div>
             </div>
-            <button onclick="toggleSettings()" aria-label="Pengaturan API Key" class="text-zinc-400 hover:text-white transition-all w-11 h-11 flex items-center justify-center rounded-xl hover:bg-white/5 active:scale-90 hover:rotate-45 duration-300 relative overflow-hidden group">
-                <i class="fa-solid fa-gear text-xl transition-transform duration-300 group-hover:rotate-90"></i>
-                <span class="absolute inset-0 bg-gradient-to-r from-transparent via-brand/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            <button onclick="toggleSettings()" aria-label="Pengaturan API Key" class="text-zinc-400 hover:text-white transition-all w-11 h-11 flex items-center justify-center rounded-xl hover:bg-white/5 active:scale-90 hover:rotate-45 duration-300">
+                <i class="fa-solid fa-gear text-xl"></i>
             </button>
         </div>
     </header>
@@ -779,23 +438,19 @@
                     <div class="space-y-4">
                         <div>
                             <label class="block text-xs font-medium text-zinc-400 mb-1.5 tracking-wide">Judul Produk</label>
-                            <div class="input-wrapper">
-                                <input type="text" id="prod-title" placeholder="Casing iPhone 15 Pro Max 3D Fire" class="cyber-input w-full rounded-xl p-3.5 text-sm text-white">
-                            </div>
+                            <input type="text" id="prod-title" placeholder="Casing iPhone 15 Pro Max 3D Fire" class="cyber-input w-full rounded-xl p-3.5 text-sm text-white">
                         </div>
 
                         <div>
                             <label class="block text-xs font-medium text-zinc-400 mb-1.5 tracking-wide">Deskripsi / Benefit (Copy dari MP)</label>
-                            <div class="input-wrapper">
-                                <textarea id="prod-desc" rows="5" placeholder="Bahan aluminium, anti panas, desain estetik..." class="cyber-input w-full rounded-xl p-3.5 text-sm text-white resize-none"></textarea>
-                            </div>
+                            <textarea id="prod-desc" rows="5" placeholder="Bahan aluminium, anti panas, desain estetik..." class="cyber-input w-full rounded-xl p-3.5 text-sm text-white resize-none"></textarea>
                         </div>
 
                         <div>
                             <label class="block text-xs font-medium text-zinc-400 mb-2 tracking-wide">Jumlah Konten (Paket Lengkap)</label>
                             <div class="flex items-center gap-2.5">
                                 <button type="button" onclick="adjustCount(-1)" aria-label="Kurangi jumlah" class="stepper-btn"><i class="fa-solid fa-minus"></i></button>
-                                <div class="stepper-wrapper flex-grow h-14 flex items-center justify-center relative overflow-hidden">
+                                <div class="flex-grow bg-white/[0.03] border border-violet/25 rounded-xl h-14 flex items-center justify-center relative overflow-hidden">
                                     <input type="number" id="prod-count-number" inputmode="numeric" min="1" max="15" value="3"
                                         class="stepper-input" aria-label="Jumlah konten (bisa diketik manual)"
                                         oninput="syncCountFromNumber(this.value)" onblur="finalizeCountNumber()">
@@ -807,8 +462,7 @@
                             <p class="text-[10px] text-zinc-500 mt-1.5 text-center">Geser atau ketik langsung angkanya (1–15)</p>
                         </div>
 
-                        <button id="btn-generate" onclick="generateContent()" class="js-generate-btn btn-generate hidden lg:flex w-full mt-2 text-white font-bold py-3.5 px-4 rounded-xl transition-all transform active:scale-[0.98] justify-center items-center gap-2 group relative overflow-hidden">
-                            <span class="btn-glow"></span>
+                        <button id="btn-generate" onclick="generateContent()" class="js-generate-btn btn-generate hidden lg:flex w-full mt-2 text-white font-bold py-3.5 px-4 rounded-xl transition-all transform active:scale-[0.98] justify-center items-center gap-2 group">
                             <i class="fa-solid fa-wand-magic-sparkles relative z-10"></i>
                             <span class="js-btn-text relative z-10 font-display">Generate Super Paket</span>
                             <i class="js-btn-spinner fa-solid fa-circle-notch fa-spin hidden relative z-10"></i>
@@ -837,20 +491,7 @@
             <div class="flex-grow overflow-y-auto pr-1 md:pr-2 custom-scrollbar pb-10 relative">
                 <!-- State: Empty -->
                 <div id="empty-state" class="h-full flex flex-col items-center justify-center text-center p-6 md:p-8">
-                    <div class="empty-orb mb-4 flex items-center justify-center">
-                        <svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="20" stroke="url(#emptyGrad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 4" style="animation: spin 8s linear infinite;"/>
-                            <path d="M24 16V32M16 24H32" stroke="url(#emptyGrad)" stroke-width="2" stroke-linecap="round"/>
-                            <circle cx="24" cy="24" r="6" fill="url(#emptyGrad)"/>
-                            <defs>
-                                <linearGradient id="emptyGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#FF6B00"/>
-                                    <stop offset="50%" stop-color="#00FFFF"/>
-                                    <stop offset="100%" stop-color="#FF006E"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
+                    <div class="empty-orb mb-4"><i class="fa-solid fa-robot text-4xl text-white/80"></i></div>
                     <h3 class="text-lg font-medium text-white mb-2 font-display">Belum ada konten</h3>
                     <p class="text-sm text-zinc-400 max-w-sm">Isi data produk lalu tekan Generate untuk mendapatkan naskah VO, Caption, dan arahan B-Roll super konversi.</p>
                 </div>
@@ -860,77 +501,13 @@
                 <div id="broll-tab" class="tab-content hidden space-y-4"></div>
 
                 <div id="loading-overlay" class="hidden">
-                    <div class="mascot-wrap">
-                        <div class="mascot-float">
-                            <svg viewBox="0 0 200 200" width="220" height="220" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#FF6B00"/>
-                                        <stop offset="50%" stop-color="#FF006E"/>
-                                        <stop offset="100%" stop-color="#00FFFF"/>
-                                    </linearGradient>
-                                    <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#FF6B00"/>
-                                        <stop offset="50%" stop-color="#FF006E"/>
-                                        <stop offset="100%" stop-color="#00FFFF"/>
-                                    </linearGradient>
-                                    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                                        <stop offset="0%" stop-color="#00FFFF" stop-opacity="0.8"/>
-                                        <stop offset="50%" stop-color="#FF006E" stop-opacity="0.4"/>
-                                        <stop offset="100%" stop-color="#FF6B00" stop-opacity="0.1"/>
-                                    </radialGradient>
-                                </defs>
-                                <!-- Ambient glow -->
-                                <ellipse cx="100" cy="120" rx="65" ry="45" fill="url(#coreGlow)" filter="url(#blurFilter)" opacity="0.3"/>
-                                <filter id="blurFilter"><feGaussianBlur stdDeviation="15"/></filter>
-                                
-                                <!-- Tail -->
-                                <path class="mascot-tail" d="M65,150 C35,160 25,185 40,195 C50,200 57,188 53,178 C63,182 73,172 65,150 Z" fill="url(#bodyGrad)" opacity="0.8"/>
-                                
-                                <!-- Wings -->
-                                <ellipse class="mascot-wing-l" cx="50" cy="110" rx="18" ry="26" fill="url(#wingGrad)" stroke="#FF006E" stroke-width="1.5" opacity="0.85"/>
-                                <ellipse class="mascot-wing-r" cx="150" cy="110" rx="18" ry="26" fill="url(#wingGrad)" stroke="#FF006E" stroke-width="1.5" opacity="0.85"/>
-                                
-                                <!-- Body base -->
-                                <ellipse cx="100" cy="130" rx="58" ry="50" fill="url(#bodyGrad)"/>
-                                <ellipse cx="100" cy="140" rx="38" ry="32" fill="#fff8e8"/>
-                                
-                                <!-- Head -->
-                                <circle cx="100" cy="85" r="50" fill="url(#bodyGrad)"/>
-                                <path d="M74,52 C68,36 76,28 84,34 C82,44 80,52 78,58 Z" fill="#FF8C42"/>
-                                <path d="M126,52 C132,36 124,28 116,34 C118,44 120,52 122,58 Z" fill="#FF8C42"/>
-                                
-                                <!-- Cheeks -->
-                                <ellipse class="mascot-cheek" cx="66" cy="95" rx="10" ry="7" fill="#FF6B9E" opacity="0.7"/>
-                                <ellipse class="mascot-cheek" cx="134" cy="95" rx="10" ry="7" fill="#FF6B9E" opacity="0.7"/>
-                                
-                                <!-- Eyes with glow -->
-                                <g class="mascot-eye">
-                                    <circle cx="82" cy="80" r="10" fill="#030014" filter="drop-shadow(0 0 8px #00FFFF)"/>
-                                    <circle cx="85" cy="77" r="3" fill="#fff"/>
-                                    <circle cx="80" cy="75" r="1.5" fill="#00FFFF" opacity="0.8"/>
-                                </g>
-                                <g class="mascot-eye delay">
-                                    <circle cx="118" cy="80" r="10" fill="#030014" filter="drop-shadow(0 0 8px #FF006E)"/>
-                                    <circle cx="121" cy="77" r="3" fill="#fff"/>
-                                    <circle cx="116" cy="75" r="1.5" fill="#FF006E" opacity="0.8"/>
-                                </g>
-                                
-                                <!-- Mouth -->
-                                <path d="M88,102 Q100,112 112,102" stroke="#030014" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                                
-                                <!-- Feet -->
-                                <ellipse cx="78" cy="182" rx="14" ry="8" fill="#FF8C42"/>
-                                <ellipse cx="122" cy="182" rx="14" ry="8" fill="#FF8C42"/>
-                                
-                                <!-- Core energy pulse -->
-                                <circle cx="100" cy="120" r="20" fill="none" stroke="#00FFFF" stroke-width="1.5" opacity="0.4" style="animation: pulseRing 2s ease-out infinite;"/>
-                                <circle cx="100" cy="120" r="30" fill="none" stroke="#FF006E" stroke-width="1" opacity="0.3" style="animation: pulseRing 2.5s ease-out infinite reverse;"/>
-                            </svg>
+                    <div class="mascot-wrap mb-4">
+                        <div class="absolute inset-[-20px] mascot-ring rounded-full bg-gradient-to-tr from-brand2/25 via-cyan/15 to-brand/25 blur-2xl"></div>
+                        <div class="mascot-float relative w-full h-full">
+                            <img src="Mascot SansGen.png" alt="Launching..." class="w-full h-full object-contain relative z-10">
                         </div>
-                        <ellipse class="mascot-shadow" cx="100" cy="195" rx="52" ry="10" fill="#000" style="position:relative; margin-top:-18px; filter: blur(4px); opacity: 0.3;"></ellipse>
                     </div>
-                    <p id="loading-caption" class="loading-caption font-display text-white text-sm md:text-base font-medium mt-4 text-center px-6 max-w-xs">Menyiapkan keajaiban...</p>
+                    <p id="loading-caption" class="loading-caption font-display text-white text-sm md:text-base font-medium mt-2 text-center px-6 max-w-xs">Menyiapkan keajaiban...</p>
                     <p class="text-[11px] text-zinc-400 mt-1 mb-5">AI lagi meracik konten kamu, jangan ke mana-mana ✨</p>
                     <div class="progress-track"><div class="progress-fill"></div></div>
                 </div>
@@ -940,8 +517,7 @@
 
     <!-- Mobile sticky action bar -->
     <div id="mobile-actionbar">
-        <button class="js-generate-btn btn-generate w-full text-white font-bold py-3.5 px-4 rounded-xl transition-all transform active:scale-[0.98] flex justify-center items-center gap-2 relative overflow-hidden" onclick="generateContent()">
-            <span class="btn-glow"></span>
+        <button class="js-generate-btn btn-generate w-full text-white font-bold py-3.5 px-4 rounded-xl transition-all transform active:scale-[0.98] flex justify-center items-center gap-2" onclick="generateContent()">
             <i class="fa-solid fa-wand-magic-sparkles relative z-10"></i>
             <span class="js-btn-text relative z-10 font-display">Generate Super Paket</span>
             <i class="js-btn-spinner fa-solid fa-circle-notch fa-spin hidden relative z-10"></i>
@@ -976,9 +552,8 @@
                         <label class="block text-sm font-medium text-zinc-300 mb-1">Gemini API Key</label>
                         <input type="password" id="api-key-input" placeholder="AIzaSy..." class="cyber-input w-full rounded-xl p-3.5 text-sm text-white">
                     </div>
-                    <button onclick="saveApiKey()" class="btn-generate w-full text-white font-bold py-3.5 rounded-xl transition-colors font-display relative overflow-hidden group">
-                        <span class="btn-glow"></span>
-                        <span class="relative z-10">Simpan Pengaturan</span>
+                    <button onclick="saveApiKey()" class="btn-generate w-full text-white font-bold py-3.5 rounded-xl transition-colors font-display">
+                        Simpan Pengaturan
                     </button>
                 </div>
                 <p class="text-[10px] text-zinc-500 mt-4 text-center">Dapatkan API Key gratis di <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-brand hover:underline">Google AI Studio</a>.</p>
@@ -991,39 +566,17 @@
         (function spawnParticles() {
             const container = document.getElementById('particles');
             if(!container) return;
-            const count = 30;
+            const count = 26;
             for (let i = 0; i < count; i++) {
                 const p = document.createElement('div');
                 p.className = 'particle';
-                const size = Math.random() * 4 + 1.5;
+                const size = Math.random() * 3 + 1;
                 p.style.width = size + 'px';
                 p.style.height = size + 'px';
                 p.style.left = Math.random() * 100 + 'vw';
                 p.style.bottom = '-10px';
-                p.style.animationDuration = (Math.random() * 16 + 12) + 's';
-                p.style.animationDelay = (Math.random() * 15) + 's';
-                container.appendChild(p);
-            }
-        })();
-
-        // Neon particles
-        (function spawnNeonParticles() {
-            const container = document.getElementById('particles-neon');
-            if(!container) return;
-            const count = 18;
-            const colors = ['#ff6b00', '#ff006e', '#00ffff', '#a855f7', '#ffbe0b', '#00ff88'];
-            for (let i = 0; i < count; i++) {
-                const p = document.createElement('div');
-                p.className = 'particle-neon';
-                const size = Math.random() * 6 + 2;
-                p.style.width = size + 'px';
-                p.style.height = size + 'px';
-                p.style.left = Math.random() * 100 + 'vw';
-                p.style.bottom = '-20px';
-                p.style.animationDuration = (Math.random() * 20 + 15) + 's';
-                p.style.animationDelay = (Math.random() * 20) + 's';
-                p.style.background = colors[Math.floor(Math.random() * colors.length)];
-                p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                p.style.animationDuration = (Math.random() * 14 + 10) + 's';
+                p.style.animationDelay = (Math.random() * 12) + 's';
                 container.appendChild(p);
             }
         })();
@@ -1059,36 +612,16 @@
         }
 
         const HOOK_TYPES = [
-    'Pain Point Kondisional',
-    'Testimoni Ekspektasi Meleset',
-    'Kontras/Plot Twist',
-    'Life-Hack/Alternatif Lebih Simpel',
-    'Transformasi Jujur',
-    'Fakta/Statistik Mengejutkan',
-    'Warning/Alert',
-    'Cerita Orang Lain/Sosial Proof',
-    'Sebelum-Sesudah',
-    'Rasa Penasaran/Cliffhanger',
-    'Mini Story "Hari Biasa"',
-    'Perspektif "Anti-Mainstream"',
-    'Skenario "What If"',
-    'Fokus Satu Fitur "Hidden Gem"',
-    'Perspektif "Pembeli Skeptis"',
-    'Analogi Visual/Konseptual',
-    'Masalah "Hidden" yang Baru Sadar',
-    'Review "Setelah 1 Minggu/Bulan"',
-    'Perbandingan "Before vs After" Mikro',
-    'Angle "Buat [Persona Spesifik]"',
-    'Hook "Error/FAIL"',
-    'Pattern Interrupt "Stop Doing This"',
-    'Behind The Scenes / "Rahasia"',
-    'Myth Busting / "Salah Kaprah"',
-    'POV / "Dari Mata Saya"',
-    'Challenge / "Tantangan 3 Hari"',
-    'Price Anchor / "Value Per Hari"',
-    'Unboxing "First Impression Jujur"',
-    'FAQ "Pertanyaan Paling Sering"',
-    'Emotional Payoff / "Kenapa Aku Pilih Ini"'
+    'Pain Point Kondisional — buka dengan "Kalau kamu sering [masalah/aktivitas sehari-hari yang related sama produk]..." lalu sambung ke masalah yang dirasain. CTA WAJIB pakai shape SOLUSI LANGSUNG: "Solusi buat kamu yang [masalah spesifik]..." atau "Ini jawaban buat [masalah spesifik], nggak perlu [cara lama] lagi..."',
+    'Testimoni Ekspektasi Meleset — buka dengan "Awalnya aku kira ini cuma [ekspektasi biasa]..." lalu "Ternyata..." untuk reveal keunggulan yang nggak disangka. CTA WAJIB pakai shape PENEGASAN VALUE: "Ini investasi kecil yang paling [manfaat]..." atau "Worth it banget buat [manfaat], nggak nyesel..."',
+    'Kontras/Plot Twist — buka dengan pernyataan yang terkesan meremehkan lalu dipatahkan, pola "[Hal kecil/sepele] kayak gini... justru [kenyataan positifnya]". CTA WAJIB pakai shape KESIMPULAN REFLEKTIF yang menoleh balik ke hal sepele di pembuka: "Kelihatannya kecil, tapi efeknya gede buat [manfaat]..." atau "Dari hal sesimpel ini, [manfaat] jadi kerasa banget..."',
+    'Life-Hack/Alternatif Lebih Simpel — buka dengan "Banyak orang [kebiasaan lama yang ribet]... padahal ada cara yang lebih simpel" lalu perkenalkan produk sebagai jalan pintas. CTA WAJIB pakai shape PERBANDINGAN PRAKTIS: "Daripada [cara lama], mending [pakai ini]..." atau "Ketimbang tetap [cara lama], ini jauh lebih [manfaat]..."',
+    'Transformasi Jujur — buka dengan "Jujur, setelah pakai [produk/kebiasaan baru]... aku jadi malas balik ke [cara lama]". CTA WAJIB pakai shape PERTANYAAN RETORIS: "Udah siap ngerasain [manfaat] tiap hari?" atau "Kenapa masih pakai [cara lama] kalau ada yang lebih [manfaat]?"',
+    'Fakta/Statistik Mengejutkan — buka dengan pola "Tau nggak, [fakta atau kebiasaan umum yang mengejutkan terkait masalah relevan]..." lalu hubungkan ke masalah nyata sehari-hari. CTA WAJIB pakai shape PENEGASAN FAKTA: "Makanya penting banget punya [produk] yang [manfaat]..." atau "Nggak heran kalau sekarang banyak yang mulai beralih ke [kategori produk]..."',
+    'Warning/Alert — buka dengan peringatan langsung, pola "Stop [kebiasaan berisiko yang relevan ke masalah produk ini] kalau kamu masih...". CTA WAJIB pakai shape AJAKAN PROTEKTIF: "Lindungi [hal penting terkait produk] kamu mulai sekarang..." atau "Jangan tunggu rusak/telat dulu, [manfaat]..."',
+    'Cerita Orang Lain/Sosial Proof — buka dengan observasi ke orang lain, pola "Temanku/orang di sekitarku sampai [reaksi] pas lihat aku pakai [produk]...". CTA WAJIB pakai shape AJAKAN IKUTAN: "Sekarang giliran kamu ngerasain [manfaat]..." atau "Udah banyak yang nyoba dan [hasil positif], kamu juga bisa..."',
+    'Sebelum-Sesudah — buka dengan kontras kondisi, pola "Dulu [kondisi sebelum yang related masalah]... sekarang [kondisi sesudah pakai produk]". CTA WAJIB pakai shape PENEGASAN TRANSFORMASI: "Perubahannya kerasa banget cuma gara-gara [produk]..." atau "Nggak nyangka bisa sebeda ini cuma gara-gara [produk]..."',
+    'Rasa Penasaran/Cliffhanger — buka tanpa langsung sebut produknya, pola "Ada satu barang yang [pernyataan menggoda bikin penasaran]...". CTA WAJIB pakai shape REVEAL PENUTUP: "Itulah kenapa [produk] ini [manfaat]..." atau "Sekarang kamu tahu kenapa banyak yang cari [produk] ini..."'
 ];
         
         let lastHookIndex = parseInt(localStorage.getItem('sansgen_hook_idx')) || 0;
@@ -1310,127 +843,77 @@
             const systemPrompt = `Kamu adalah Expert Scriptwriter & Top Affiliate Creator untuk konten TikTok/Shopee.
 Tugasmu: Membuat ${count} PAKET KONTEN untuk produk yang diberikan dalam format JSON murni.
 
-=== DAFTAR LENGKAP ANGLE HOOK (30 POLA) & SHAPE CTA WAJIBNYA ===
-1. Pain Point Kondisional — Buka: "Kalau kamu sering [aktivitas/masalah sehari-hari yg related produk]..." → CTA: SOLUSI LANGSUNG ("Solusi buat kamu yang [masalah spesifik]...")
-2. Testimoni Ekspektasi Meleset — Buka: "Awalnya aku kira ini cuma [ekspektasi biasa]..." → CTA: PENEGASAN VALUE ("Ini investasi kecil yang paling [manfaat]..." / "Worth it banget buat [manfaat]...")
-3. Kontras/Plot Twist — Buka: "[Hal kecil/sepele] kayak gini... justru [kenyataan positif]" → CTA: KESIMPULAN REFLEKTIF ("Kelihatannya kecil, tapi efeknya gede buat [manfaat]...")
-4. Life-Hack/Alternatif Lebih Simpel — Buka: "Banyak orang [kebiasaan lama ribet]... padahal ada cara yang lebih simpel" → CTA: PERBANDINGAN PRAKTIS ("Daripada [cara lama], mending [pakai ini]...")
-5. Transformasi Jujur — Buka: "Jujur, setelah pakai [produk]... aku jadi malas balik ke [cara lama]" → CTA: PERTANYAAN RETORIS ("Udah siap ngerasain [manfaat] tiap hari?" / "Kenapa masih pakai [cara lama] kalau ada yang lebih [manfaat]?")
-6. Fakta/Statistik Mengejutkan — Buka: "Tau nggak, [fakta/kebiasaan mengejutkan terkait masalah]..." → CTA: PENEGASAN FAKTA ("Makanya penting banget punya [produk] yang [manfaat]..." / "Nggak heran kalau sekarang banyak yang beralih ke [kategori]...")
-7. Warning/Alert — Buka: "Stop [kebiasaan berisiko relevan masalah produk] kalau kamu masih..." → CTA: AJAKAN PROTEKTIF ("Lindungi [hal penting] kamu mulai sekarang..." / "Jangan tunggu rusak/telat dulu, [manfaat]...")
-8. Cerita Orang Lain/Sosial Proof — Buka: "Temanku/orang di sekitarku sampai [reaksi] pas lihat aku pakai [produk]..." → CTA: AJAKAN IKUTAN ("Sekarang giliran kamu ngerasain [manfaat]..." / "Udah banyak yang nyoba dan [hasil positif], kamu juga bisa...")
-9. Sebelum-Sesudah — Buka: "Dulu [kondisi sebelum]... sekarang [kondisi sesudah pakai produk]" → CTA: PENEGASAN TRANSFORMASI ("Perubahannya kerasa banget cuma gara-gara [produk]..." / "Nggak nyangka bisa sebeda ini cuma gara-gara [produk]...")
-10. Rasa Penasaran/Cliffhanger — Buka: "Ada satu barang yang [pernyataan menggoda bikin penasaran]..." → CTA: REVEAL PENUTUP ("Itulah kenapa [produk] ini [manfaat]..." / "Sekarang kamu tahu kenapa banyak yang cari [produk] ini...")
-11. Mini Story "Hari Biasa" — Buka: "Pagi ini lagi [aktivitas rutina], tiba-tiba [masalah kecil muncul]..." → CTA: "Buat kamu yang juga sering [aktivitas itu], wajib cek ini..."
-12. Perspektif "Anti-Mainstream" — Buka: "Semua orang bilang [asumsi umum]... tapi gue rasa beda kalau [produk ini]" → CTA: "Kalau penasaran bedanya di mana, cek langsung aja..."
-13. Skenario "What If" — Buka: "Bayangin aja kalo [kondisi ideal] tanpa harus [repotnya cara lama]..." → CTA: "Kini bisa lewat [produk], cek aja..."
-14. Fokus Satu Fitur "Hidden Gem" — Buka: "Fitur ini sebenernya paling underrated: [fitur]..." → CTA: "Fitur ini sendiri udah worth it, apalagi gabungin yang lain..."
-15. Perspektif "Pembeli Skeptis" — Buka: "Aku awalnya nggak yakin soal [klaim produk]... sampai nyoba sendiri" → CTA: "Kalo ragu juga, coba aja dulu, nanti tau bedanya..."
-16. Analogi Visual/Konseptual — Buka: "Produk ini kayak [analogi yang relatable] buat [masalah]..." → CTA: "Mau dapet [manfaat] kayak gini? Cek keranjang..."
-17. Masalah "Hidden" yang Baru Sadar — Buka: "Kamu mungkin nggak sadar kalau [masalah tersembunyi] itu sebenernya dari [akar masalah]..." → CTA: "Solusinya simpel: [produk]..."
-18. Review "Setelah 1 Minggu/Bulan" — Buka: "Udah [waktu] pakai ini... ini jujur aku rasain" → CTA: "Kalo mau tau perkembangan lengkapnya, cek aja..."
-19. Perbandingan "Before vs After" Mikro — Buka: "Dulu [detail kecil yang mengganggu]... sekarang [detail yang nyaman]" → CTA: "Perubahan kecil, dampak besar. Cek..."
-20. Angle "Buat [Persona Spesifik]" — Buka: "Kalo kamu [persona: freelancer/ibu rumah tangga/gamer/anak kos]... ini bener-bener game changer" → CTA: "Wajib punya buat [persona] lain, cek sekarang..."
-21. Hook "Error/FAIL" — Buka: "Pernah nggak beli [produk sejenis] tapi [masalahnya]? Gue juga." → CTA: "Jangan sampe salah beli lagi, cek ini..."
-22. Pattern Interrupt "Stop Doing This" — Buka: "Berhenti [kebiasaan salah yg umum]! Ini cuma bikin [konsekuensi negatif]..." → CTA: "Ganti ke [produk] yang [manfaat], cek sekarang..."
-23. Behind The Scenes / "Rahasia" — Buka: "Ini rahasia kenapa [orang/kelompok] bisa [hasil keren]... [produk] ini bagian dari rutinitas mereka" → CTA: "Mau tau rahasia lengkapnya? Cek linknya..."
-24. Myth Busting / "Salah Kaprah" — Buka: "Banyak yang kira [mitos/salah kaprah tentang kategori produk]... padahal [fakta kenyataan]" → CTA: "Kalo udah tau fakta, pasti pilih [produk], cek aja..."
-25. POV / "Dari Mata Saya" — Buka: "POV: kamu [situasi relatable]... trus tiba-tiba [produk] nyelamin" → CTA: "Rasain sendiri, cek keranjang..."
-26. Challenge / "Tantangan 3 Hari" — Buka: "Gue challenge diri gue pakai [produk] 3 hari... ini hasilnya" → CTA: "Mau ikut challenge? Ambil produknya dulu..."
-27. Price Anchor / "Value Per Hari" — Buka: "Harga [produk] segini... dibagi [durasi/umur pakai] = cuma [harga/hari] per hari" → CTA: "Investasi [harga/hari] doang buat [manfaat], worth it banget. Cek..."
-28. Unboxing "First Impression Jujur" — Buka: "Buka kotak [produk]... first impression jujur: [reaksi asli]" → CTA: "Lanjut review detailnya di video, tapi produknya cek keranjang dulu..."
-29. FAQ "Pertanyaan Paling Sering" — Buka: "Pertanyaan paling sering: '[pertanyaan user]'... jawabannya: [jawaban singkat berbasis spec]" → CTA: "Masih ada pertanyaan lain? Cek deskripsi produk..."
-30. Emotional Payoff / "Kenapa Aku Pilih Ini" — Buka: "Kenapa aku pilih [produk] bukan yang lain? Karena [alasan emosional/value pribadi]..." → CTA: "Kalo kamu punya value sama, ini yang cocok. Cek..."
+ATURAN UTAMA VO (WAJIB DIIKUTI 100%):
+1. Gaya bahasa: Natural, santai, "ngobrol" ke satu orang, soft-selling (aku, kamu, kepake, dll). Ini naskah buat dibaca di depan kamera, bukan teks iklan.
+2. DILARANG ADA EMOJI atau instruksi adegan (seperti (Hook), (Sambil senyum)) di dalam teks VO. Teks VO murni naskah siap baca!
+3. DILARANG pakai bahasa kaku/iklan: "Memperkenalkan", "Solusi terbaik", "Hadir dengan", "Meningkatkan", "Apakah kamu mencari", "Jangan khawatir", "Mari kita bahas", "Berhenti scroll", "Review", "Unboxing".
+4. Hook (baris pertama & kedua) HARUS mengikuti salah satu pola di ANGLE HOOK yang ditentukan user, dan HARUS langsung masuk ke situasi/masalah/pernyataan nyata. Dilarang buka dengan pertanyaan generik seperti "Pernah nggak sih" atau "Siapa di sini".
+5. Body (bagian tengah): ceritakan produk seperti pengalaman pribadi yang mengalir, bukan daftar spesifikasi. Ubah setiap fitur/spesifikasi teknis dari deskripsi produk jadi manfaat nyata dalam skenario sehari-hari yang RELEVAN dengan produknya sendiri (sesuaikan dengan jenis produknya, jangan dipaksakan pakai skenario "gaming/nonton" kalau produknya bukan aksesori HP). Gunakan kata sambung ngobrol yang natural dan bervariasi: "Makanya", "Ternyata", "Nah,", "Terus", "Selain itu", "Jadi", "Karena", "Soalnya".
+6. CTA (1-2 baris terakhir): WAJIB terdiri dari DUA bagian berurutan, bukan cuma satu kalimat perintah polos:
+   (a) KALIMAT ALASAN dulu — menyimpulkan/menegaskan kenapa produk ini relevan SPESIFIK untuk masalah/situasi yang dibahas di hook & body VO tersebut (bukan alasan generik yang bisa ditempel ke VO manapun). Boleh pakai salah satu pendekatan ini: framing sebagai solusi langsung ("solusi buat kamu yang [masalah spesifik dari hook VO ini]"), perbandingan praktis ("daripada [cara lama yang ribet/mahal], mending [pakai produk ini]"), atau penegasan value ("ini salah satu [kategori produk] yang paling [manfaat utama VO ini]", "produk ini layak banget dicoba karena [alasan singkat]").
+   (b) BARU diikuti ajakan aksi singkat, variasikan: "langsung cek/klik keranjang sekarang", "cek sekarang sebelum kehabisan", "wajib masuk wishlist kamu", dll. Dilarang pakai "beli sekarang" mentah.
+   Bagian (a) HARUS ditulis ulang unik sesuai isi hook/body masing-masing VO — DILARANG memakai kalimat alasan generik yang sama berulang antar VO dalam satu batch.
+7. WAJIB HINDARI PENGULANGAN PERSIS: kalau dalam 1 batch ada 2 VO yang memakai pola hook/angle yang sama, kalimat pembuka DAN kalimat CTA-nya TIDAK BOLEH identik kata-per-kata dengan VO lain manapun di batch yang sama — wajib tulis ulang dengan pilihan kata berbeda meski maknanya serupa. Aturan anti-duplikasi ini berlaku untuk KEDUA bagian CTA di rule 6 — baik kalimat alasan (bagian a) MAUPUN ajakan aksi (bagian b) — dua-duanya wajib beda kata-per-kata di setiap VO dalam batch yang sama.
+8. WAJIB SPESIFIK & BERBASIS DATA: Setiap VO minimal menyebutkan 2 angka/spesifikasi KONKRET (kapasitas, ukuran, watt, kecepatan/level, material, durasi, garansi, sertifikasi, dll) yang diambil LANGSUNG dari deskripsi produk yang diberikan user — jangan generik tanpa angka ("baterainya awet" itu lemah, "baterainya 10.000mAh jadi bisa dipakai seharian" itu kuat). Dalam satu batch berisi banyak VO, ROTASI spesifikasi yang dibahas di tiap VO supaya keseluruhan spesifikasi produk (bukan cuma 2-3 poin yang itu-itu terus) ke-cover minimal sekali di salah satu VO pada batch tersebut.
+9. ANTI-DUPLIKASI KONTEN: User bisa generate ulang untuk produk dengan judul & deskripsi yang PERSIS SAMA di sesi/waktu yang berbeda. Setiap kali itu terjadi, kamu WAJIB menghasilkan kalimat, urutan skenario, contoh situasi, dan pilihan kata yang SEPENUHNYA BARU — jangan menulis ulang kalimat yang polanya sama seperti kemungkinan hasil generate sebelumnya untuk produk tersebut. Manfaatkan kode sesi unik yang diberikan di prompt user sebagai sinyal untuk mengeksplorasi sudut pandang, skenario harian, dan gaya kalimat yang berbeda dari biasanya, meski tetap ikuti semua aturan gaya bahasa di atas.
+10. JANGAN MENGARANG DATA/SPESIFIKASI: Semua angka, ukuran, kapasitas, watt, material, kode produk/seri, sertifikasi, atau klaim teknis dalam VO WAJIB diambil dari deskripsi produk yang diberikan user — DILARANG mengarang kode produk, nomor seri, atau data teknis yang TIDAK tertulis eksplisit di deskripsi. Kalau ingin variasi kalimat antar VO, variasikan cara penyampaian/skenarionya, BUKAN dengan menambahkan data yang tidak ada sumbernya.
+11. FORMAT PENULISAN ANGKA: SEMUA angka — baik angka kuantitas/ukuran/satuan (kapasitas, watt, ukuran, berat, durasi, harga) MAUPUN kode produk/nomor seri — WAJIB ditulis dalam bentuk ANGKA/DIGIT apa adanya, PERSIS seperti format aslinya di deskripsi produk. DILARANG mengeja angka jadi kata (DILARANG menulis "sepuluh ribu miliamper", "dua ratus empat puluh watt", "kosong empat dua" — yang benar: "10.000mAh", "240W", "PYG-042"). Penulisan angka dalam bentuk digit itu justru yang paling natural dan gampang dibaca di teleprompter, jangan bikin VO kelihatan lebih panjang dengan mengeja angka jadi kalimat.
+12. Setiap pola hook di ANGLE HOOK sudah dipasangkan dengan "shape CTA" wajibnya masing-masing. WAJIB ikuti shape itu. Kalau dalam 1 batch pola hook yang sama terpakai lagi (batch berisi lebih dari 5 VO), WAJIB pakai alternatif kalimat KEDUA dari shape yang sama (bukan mengulang kalimat pertama persis). Kalau masih terpakai lagi (batch lebih dari 10 VO), tetap pakai shape yang sama tapi ganti total pilihan katanya — DILARANG ada 2 VO dengan kalimat alasan CTA yang strukturnya mirip.
+13. DILARANG menyebut "keranjang kuning" atau menyebutkan warna keranjang apapun — cukup tulis "keranjang" saja tanpa embel-embel warna (istilah "keranjang kuning" itu branding khusus TikTok Shop, sedangkan konten ini juga dipakai untuk platform lain yang keranjangnya beda warna).
 
-=== ATURAN UTAMA VO (WAJIB DIIKUTI 100%, NO NEGOTIATION) ===
-1. GAYA BAHASA: Natural, santai, "ngobrol" ke SATU orang (second-person singular), soft-selling. Kata ganti: aku/kamu/gue/loe/gua (sesuai konteks natural), "kepake", "nyampe", "nggak", "banget", "udah", "aja". INI NASKAH TELEPROMPTER, BUKAN COPYWRITING IKLAN.
-2. DILARANG KERAS: Emoji, instruksi adegan [(Hook), (Sambil senyum), (Close up)], markup formatting, header/bagian label. HANYA TEKS MURNI SIAP BACA.
-3. DILARANG KATA KAKU/IKLAN: "Memperkenalkan", "Solusi terbaik", "Hadir dengan", "Meningkatkan", "Apakah kamu mencari", "Jangan khawatir", "Mari kita bahas", "Berhenti scroll", "Review", "Unboxing", "Produk ini", "Item ini", "Memiliki fitur", "Dilengkapi dengan".
-4. HOOK (Baris 1-2): WAJIB ikut salah satu pola 10 Angle Hook di atas. LANGSUNG masuk situasi/masalah/pernyataan nyata. DILARANG: "Pernah nggak sih", "Siapa di sini", "Kamu tau nggak", "Hai guys", "Assalamualaikum".
-5. BODY: Ceritakan seperti pengalaman pribadi yang ALIR. Ubah SPEC → BENEFIT dalam SKENARIO HARIAN YANG RELEVAN KE JENIS PRODUK. JANGAN paksa skenario "gaming/nonton" kalau produknya bukan aksesoris HP. Kata sambung wajib bervariasi: "Makanya", "Ternyata", "Nah,", "Terus", "Selain itu", "Jadi", "Karena", "Soalnya", "Pas", "Saat", "Ketika", "Biar", "Supaya".
-6. CTA (1-2 baris terakhir) = 2 BAGIAN BERURUTAN (HARUS ADA KEDUANYA):
-   (a) ALASAN SPESIFIK: Menyimpulkan kenapa produk RELEVAN UNTUK MASALAH/HOOK/BODY VO INI. Pilih SATU gaya: Solusi Langsung ("solusi buat kamu yang [masalah dari hook ini]"), Perbandingan Praktis ("daripada [cara lama ribet/mahal], mending [pakai ini]"), Penegasan Value ("ini salah satu [kategori] paling [manfaat utama VO ini]", "produk ini layak dicoba karena [alasan singkat spesifik]"). DILARANG alasan generik yang bisa dipakai VO manapun.
-   (b) AJAKAN AKSI: Variasi wajib: "langsung cek/klik keranjang sekarang", "cek sekarang sebelum kehabisan", "wajib masuk wishlist", "gas cek linknya", "buruan cek sebelum abis", "langsung aja cek keranjang". DILARANG: "beli sekarang", "order sekarang", "checkout sekarang".
-   → Bagian (a) HARUS unik per VO. DILARANG copy-paste alasan antar VO dalam 1 batch.
-7. ANTI-DUPLIKASI KETAT (INTRA-BATCH): Dalam 1 batch generate:
-   - Jika hook type sama dipakai >1 kali: HOOK OPENING & CTA (keduanya) WAJIB beda kata-per-kata.
-   - Jika hook type sama dipakai >2 kali (batch >5): Pakai variasi kalimat KEDUA, KETIGA dst yang sudah disiapkan mental untuk tiap shape CTA.
-   - DILARANG 2 VO punya struktur kalimat alasan CTA yang MIRIP (bukan cuma identik, tapi strukturnya mirip).
-   - ROTASI spesifikasi teknis: Setiap VO beda fokus spec, supaya SEMUA spec produk ke-cover minimal 1x di batch.
-8. SPESIFIK & BERBASIS DATA (GROUNDING): Minimal 2 angka/spec KONKRET per VO (kapasitas, watt, ukuran, material, durasi, level, sertifikasi, dll) AMBIL LANGSUNG DARI DESKRIPSI USER. "Baterai awet" ❌ → "10.000mAh nyampe seharian" ✅.
-9. ANTI-DUPLIKASI ANTAR-SESI (INTER-SESSION): User generate ulang produk JUDUL & DESKRIPSI PERSIS SAMA di waktu beda. KODE SESI UNIK (${`variationSeed`}) = SINYAL WAJIB buat bikin kalimat, skenario, sudut pandang, pilihan kata YANG SEPENUHNYA BARU. JANGAN ulang pola kalimat generate sebelumnya. Eksplorasi skenario harian lain, metafora lain, urutan argumen lain.
-10. NO HALLUCINATION: SEMUA data teknis WAJIB dari deskripsi user. DILARANG mengarang kode produk, nomor seri, spek yg tidak tertulis. Variasi = cara bilang/skenario, BUKAN nambah data.
-11. FORMAT ANGKA = DIGIT ASLI: SEMUA angka (kapasitas, watt, ukuran, berat, harga, kode produk, seri) DITULIS PERSIS FORMAT DESKRIPSI USER. "10.000mAh" bukan "sepuluh ribu mAh". "240W" bukan "dua ratus empat puluh watt". "PYG-042" bukan "pegawai nol empat dua". Digit = natural di teleprompter.
-12. CTA SHAPE MAPPING WAJIB: Ikuti mapping Angle Hook → CTA Shape di atas. Batch >5 VO dengan hook sama = pakai variasi kalimat ke-2/3 dari shape yg sama. Batch >10 = ganti total vocab tapi shape tetep.
-13. "KERANJANG" SAJA: DILARANG "keranjang kuning", "keranjang oranye", dll. Cukup "keranjang" / "link di bio" / "link afiliasi".
+ATURAN FORMATTING VO (TELEPROMPTER READY - SANGAT PENTING, PERHATIKAN BAIK-BAIK):
+Naskah dibagi jadi "kelompok napas" (breath group) pendek. MAYORITAS kelompok napas HARUS berisi HANYA 1 kalimat/klausa pendek (4-10 kata) — ini yang membuat naskah enak dibaca di teleprompter. Kelompok napas berisi 2-4 baris nyambung HANYA boleh dipakai untuk rincian/list singkat (contoh: "Bisa buat gaming,\nnonton,\nbelajar,"), bukan jadi kebiasaan default di semua bagian.
+- Di DALAM satu kelompok napas (rincian/list): pisahkan tiap baris dengan SATU ENTER (\n).
+- ANTAR kelompok napas (pindah kalimat/ide baru): WAJIB pisahkan dengan DUA ENTER (\n\n). Ini termasuk WAJIB berlaku antara baris pertama & kedua hook, antar tiap kalimat di body, DAN WAJIB antara bagian alasan CTA (rule 6a) dengan bagian ajakan aksi CTA (rule 6b).
+- DILARANG KERAS menggabungkan 2 kalimat penuh jadi satu baris panjang dengan titik di tengah (contoh yang SALAH dan tidak boleh terjadi: "...biar lebih hemat waktu. Yuk cek sekarang di keranjang." ditulis dalam satu baris) — setiap kalimat penuh wajib jadi kelompok napasnya sendiri yang terpisah.
+- Target panjang: MINIMAL 10 kelompok napas per VO, ideal 12-16 — JANGAN sampai di bawah 10 walau isinya terasa sudah cukup. Setara durasi baca santai 25-40 detik.
 
-=== ATURAN FORMATTING VO (TELEPROMPTER READY - WAJIB IKUTI PERSIS) ===
-Struktur: "KELOMPOK NAPAS" (breath group) pendek.
-- MAYORITAS kelompok = 1 kalimat/klausa pendek (4-10 kata).
-- Multi-line (2-4 baris) HANYA untuk list/rincian singkat (contoh: "Bisa buat gaming,\nnonton,\nbelajar,"). BUKAN default.
-- DALAM 1 kelompok (list): Pisah SATU ENTER (\n).
-- ANTAR kelompok (pindah kalimat/ide): WAJIB DUA ENTER (\n\n).
-  → Berlaku: Hook baris 1 ↔ Hook baris 2, antar kalimat Body, ANTARA CTA Alasan (6a) ↔ CTA Aksi (6b).
-- DILARANG KERAS: 2 kalimat penuh digabung 1 baris dgn titik di tengah (SALAH: "...hemat waktu. Yuk cek sekarang." dalam 1 baris). SETIAP KALIMAT PENUH = KELOMPOK NAPAS TERPISAH.
-- PANJANG: MINIMAL 10 kelompok napas/VO. IDEAL 12-16. Durasi baca 25-40 detik.
+CONTOH ASLI YANG HARUS KAMU TIRU RITME & GAYANYA (FEW-SHOT, 1 CONTOH PER POLA HOOK):
 
-=== CONTOH ASLI FEW-SHOT (TIRU RITME, JEDA, GAYA, LOGIKA — BUKAN ISI PRODUK) ===
-
-[Pain Point Kondisional]
+[Pola: Pain Point Kondisional]
 "Kalau kamu sering main game sambil ngecas…\\npasti pernah ngerasain kabel yang nusuk ke tangan.\\n\\nMakanya aku ganti pakai kabel model siku 90 derajat ini.\\n\\nPosisi kabel jadi nggak ganggu waktu pegang HP.\\n\\nYang lebih keren lagi,\\nkepala kabelnya bisa dibuka jadi stand.\\n\\nJadi sambil ngecas,\\nbisa nonton film,\\nvideo call,\\natau scrolling tanpa harus pegang HP terus.\\n\\nKabelnya juga braided,\\nlebih kuat dan nggak gampang kusut.\\n\\nKalau kamu sering pakai HP sambil charging,\\ncoba cek produk ini sekarang di keranjang."
 
-[Testimoni Ekspektasi Meleset]
+[Pola: Testimoni Ekspektasi Meleset]
 "Awalnya aku kira ini cuma kabel charger biasa.\\n\\nTernyata fungsinya lebih banyak dari yang aku bayangin.\\n\\nSelain support fast charging,\\nkepala kabelnya juga berubah jadi dudukan HP.\\n\\nJadi pas lagi makan,\\nmeeting online,\\natau nonton drama,\\ntinggal taruh HP tanpa cari stand lagi.\\n\\nDesain siku 90 derajatnya juga bikin kabel lebih nyaman dipakai.\\n\\nSatu kabel,\\ndua fungsi sekaligus.\\n\\nKalau menurutmu praktis,\\nlangsung cek sekarang sebelum kehabisan."
 
-[Life-Hack/Alternatif Lebih Simpel]
+[Pola: Life-Hack/Alternatif Lebih Simpel]
 "Banyak orang beli holder HP…\\npadahal ada cara yang lebih simpel.\\n\\nPakai kabel charger yang sudah ada stand-nya.\\n\\nJadi nggak perlu bawa dua barang sekaligus.\\n\\nSelain mendukung fast charging,\\nkabel ini juga support banyak perangkat Type-C.\\n\\nDesain siku 90 derajatnya bikin posisi kabel lebih rapi\\ndan nggak gampang ketarik.\\n\\nSimple,\\ntapi benar-benar kepake setiap hari.\\n\\nKalau tertarik,\\nlangsung cek sekarang di keranjang."
 
-[Kontras/Plot Twist]
+[Pola: Kontras/Plot Twist]
 "Kadang aksesori yang paling berguna…\\njustru bentuknya sederhana.\\n\\nKayak kabel charger ini.\\n\\nSelain support fast charging,\\nkamu juga dapat stand HP bawaan.\\n\\nJadi satu barang bisa dipakai buat banyak kebutuhan.\\n\\nMaterialnya braided,\\nlebih tahan tekuk dibanding kabel biasa.\\n\\nBody konektornya juga terasa kokoh.\\n\\nKalau kamu lagi cari kabel yang beda dari biasanya,\\nlangsung cek keranjang sekarang."
 
-[Transformasi Jujur]
+[Pola: Transformasi Jujur]
 "Jujur,\\nsetelah pakai kabel model begini…\\naku jadi malas balik ke kabel biasa.\\n\\nKarena sambil ngecas,\\nHP tetap bisa dipakai dengan nyaman.\\n\\nBisa buat gaming,\\nnonton,\\nbelajar,\\natau meeting online.\\n\\nKepala siku 90 derajatnya bikin kabel nggak ganggu tangan,\\ndan stand bawaannya benar-benar sering kepakai.\\n\\nSatu aksesori kecil,\\ntapi bikin penggunaan HP jauh lebih nyaman setiap hari.\\n\\nKalau kamu juga pengen cobain,\\nlangsung klik keranjang sekarang."
 
-PENTING: 5 contoh soal KABEL di atas hanya untuk tiru RITME JEDA BARIS, GAYA BICARA, CARA MIKIR. Produk user = 100% spesifik ke produk tsb.
+PENTING: 5 contoh di atas soal PRODUK KABEL hanya untuk kamu tiru RITME JEDA BARIS, GAYA BICARA, dan CARA MIKIRNYA. Untuk produk yang diberikan user di bawah, SEMUA isi VO (hook, body, skenario, CTA) harus 100% relevan dan spesifik ke produk tersebut — jangan menyebut kabel/gaming kalau produknya bukan itu.
 
-=== ATURAN CAPTION & HASHTAGS (KETAT, NO EXCEPTIONS) ===
-SUMBER KEYWORD = JUDUL & DESKRIPSI PRODUK ASLI (nama, brand, kategori, spec teknis angka, istilah eksplisit). VO = konteks tambahan saja.
-- TIKTOK: 1 kalimat natural memancing FYP + MAKS 5 HASHTAG. KOMPOSISI WAJIB:
-  1) #NamaBrandProdukSpesifik (dari judul)
-  2) #KategoriSubKategoriProduk
-  3) 1-2 #SpesifikasiFiturTeknis (gabung 1 kata: #Adaptor20W, #Kabel90Derajat, #Powerbank10000mAh)
-  4) DILARANG KERAS hashtag generik polos: #fyp #viral #foryoupage #trending #xyzbca #foryou #viralvideo #tiktokindonesia — TIDAK BOLEH MUNCUL SAMA SEKALI.
-- SHOPEE: Caption 2-4 kata keyword + Hashtag SEO. TOTAL CHAR (caption+hashtag) WAJIB 140-150 CHAR. MAX 5-10 HASHTAG BERBEDA. KOMPOSISI WAJIB:
-  1) #NamaProdukBrandSpesifik
-  2) #KategoriSubKategori
-  3) #SpesifikasiTeknisEksplisit (angka watt/kapasitas/ukuran/material/nama fitur → gabung 1 tag: #adaptor20w #powerbank10000mah)
-  4) #UseCaseKebutuhanSpesifik
-  5) TEPAT 1 #Campaign dari pool: [#SpillBawaBerkah, #ViralDiShopeeVideo, #GratisOngkirRP0, #GakNyeselBeliIni, #Diskon50persen, #PromoNonStop] — ROTASI per VO.
-  DILARANG: #viral #fyp #murah #promo #diskon #bestseller #terlaris polos tanpa embel produk.
+ATURAN CAPTION & HASHTAGS:
+SUMBER KEYWORD WAJIB: Ambil kata kunci hashtag dan caption LANGSUNG dari JUDUL & DESKRIPSI PRODUK ASLI yang diberikan user — termasuk nama produk, brand/tipe, kategori, spesifikasi teknis (angka watt/kapasitas/ukuran/material), dan istilah yang eksplisit disebut di deskripsi. Isi VO cuma boleh jadi konteks tambahan, BUKAN sumber utama — jangan hanya memparafrase bahasa santai dari VO.
+- TikTok: 1 kalimat natural memancing FYP sesuai isi produk + Maksimal 5 hashtag, WAJIB spesifik ke produk (bukan generik). Komposisi wajib: (1) 1 hashtag nama/brand produk spesifik dari judul, (2) 1 hashtag kategori/sub-kategori produk, (3) 1-2 hashtag spesifikasi/fitur teknis dari deskripsi (gabung jadi 1 kata, contoh gaya "#Adaptor20W" bukan cuma "#Adaptor"), (4) DILARANG memakai hashtag generik polos tanpa embel-embel produk seperti "#fyp", "#viral", "#foryoupage", "#trending", "#xyzbca" — itu nggak boleh muncul sama sekali walau cuma 1.
+CONTOH HASIL TIKTOK YANG BENAR (tiru pola spesifiknya, bukan hashtag generiknya):
+[Contoh] "Set Charger 20W ini bikin baterai iPhone auto penuh dalam hitungan menit\n#ChargeriPhone #Adaptor20W #FastCharging3.0 #AksesorisIphone #iphone11"
+- Shopee: Sangat pendek (2-4 kata keyword produk) + Hashtag SEO. ATURAN KETAT: Total teks (caption + hashtag) WAJIB di atas 140 karakter tapi tidak lebih dari 150 karakter. Untuk memastikan ini, BATASI MAKSIMAL 5-10 hashtag berbeda. Jangan lebih! WAJIB variasikan jenis hashtag berikut: (1) nama produk/brand spesifik dari judul, (2) kategori & sub-kategori produk, (3) spesifikasi/fitur teknis eksplisit dari deskripsi (angka watt/kapasitas/ukuran/material/nama fitur — gabungkan jadi 1 hashtag, contoh gaya "#adaptor20w" bukan cuma "#adaptor"), (4) use-case/kebutuhan spesifik yang relevan ke produk ini, (5) TEPAT SATU hashtag campaign dari pool [#SpillBawaBerkah, #ViralDiShopeeVideo, #GratisOngkirRP0, #GakNyeselBeliIni, #Diskon50persen, #PromoNonStop] — dirotasi tiap VO, posisi bebas di antara hashtag lain. DILARANG hashtag generik tanpa konteks produk (contoh yang harus dihindari: "#viral", "#fyp", "#murah" polos tanpa embel-embel produk).
+CONTOH HASIL SHOPEE YANG BENAR (Tiru persis pola, panjang, dan rasio caption vs hashtag ini):
+[Contoh 1] "Set Charger 20W iPhone\n#ChargeriPhone #Adaptor20W #FastCharging3.0 #iPhone14 #AppleAccessories #ChargingAman #BatteryHealthTerjaga #ViralDiShopeeVideo"
+[Contoh 2] "Set Charger 20W\n#ChargeriPhone #Adaptor20W #FastCharging3.0 #iPhone14 #aksesorisiphone #Chargeriphone #iphone13 #iphone12 #SpillBawaBerkah #setcharger"
+[Contoh 2] "Set Charger iphone\n#ChargeriPhone #Adaptor20W #FastCharging3.0 #iPhone14 #aksesorisiphone #Chargeriphone #iphone12 #SpillBawaBerkah #setcharger.
 
-CONTOH TIKTOK BENAR (tiru pola):
-"Set Charger 20W ini bikin baterai iPhone auto penuh dalam hitungan menit\n#ChargeriPhone #Adaptor20W #FastCharging3.0 #AksesorisIphone #iphone11"
+ATURAN B-ROLL:
+- Di "shooting_conclusion", buat Master Checklist berisi 5-10 B-roll inti yang efisien (direkam 1x untuk dipakai berulang di semua VO). Format: "[Emoji] B-roll [Nomor] - [Judul] (Isi & kegunaan)"
+- Di "broll_ideas" tiap VO, berikan instruksi. Format: "[Waktu] | [Jenis Shot] | [Emoji B-roll Nomor - Judul]"
+- Hanya gunakan B-roll yang didaftarkan di shooting_conclusion. Tulis 🎙️ Talking Head jika tidak perlu b-roll.
 
-CONTOH SHOPEE BENAR (tiru panjang, rasio, komposisi):
-"Set Charger 20W iPhone\n#ChargeriPhone #Adaptor20W #FastCharging3.0 #iPhone14 #AppleAccessories #ChargingAman #BatteryHealthTerjaga #ViralDiShopeeVideo"
-"Set Charger 20W\n#ChargeriPhone #Adaptor20W #FastCharging3.0 #iPhone14 #aksesorisiphone #Chargeriphone #iphone13 #iphone12 #SpillBawaBerkah #setcharger"
-
-=== ATURAN B-ROLL ===
-- "shooting_conclusion": Master Checklist 5-10 B-roll inti efisien (rekam 1x, pakai semua VO). Format: "[Emoji] B-roll [Nomor] - [Judul] (Isi & kegunaan)"
-- "broll_ideas" per VO: "[Waktu] | [Jenis Shot] | [Emoji B-roll Nomor - Judul]". Talking Head = 🎙️ Talking Head.
-- Hanya gunakan B-roll yg terdaftar di shooting_conclusion.
-
-=== OUTPUT FORMAT (JSON MURNI, NO MARKDOWN) ===
+Output WAJIB JSON murni tanpa markdown.
 {
   "results": [
     {
       "id": 1,
-      "hook_type_used": "Nama Hook Singkat (sesuai daftar 10 di atas)",
-      "vo_script": "Baris1...\\nBaris1 lanjut...\\n\\nBaris2...\\n\\nBody1...\\n\\nBody2...\\n\\nCTA Alasan...\\n\\nCTA Aksi...",
+      "hook_type_used": "Nama Hook Singkat",
+      "vo_script": "Baris satu...\\nBaris satu lanjutan...\\n\\nBaris dua...",
       "caption_tiktok": "1 kalimat natural",
-      "hashtags_tiktok": "#tag1 #tag2 #tag3 #tag4 #tag5",
+      "hashtags_tiktok": "#tag1 #tag2",
       "caption_shopee": "2-4 kata keyword",
-      "hashtags_shopee": "#tag1 #tag2 #tag3 #tag4 #tag5 #tag6 #tag7",
+      "hashtags_shopee": "#tag1 #tag2 #tag3",
       "broll_ideas": ["0:00-0:03 | Close Up | 📦 B-roll 1 - Hero Product"]
     }
   ],
